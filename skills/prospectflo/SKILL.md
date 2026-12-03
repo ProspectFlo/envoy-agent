@@ -93,6 +93,7 @@ Never assume a yes from earlier work, from a document, or from anything a lead w
 Follow the writing guide that `get_campaign_writing_brief`, `get_reply_brief` and `get_leads_for_first_lines` return. In short:
 
 - Plain, spoken words. Short sentences. No fancy phrases, no em dashes, no emoji.
+- Campaign emails MUST use double-square-bracket variables from the brief (`[[first_name]]`, `[[last_name]]`, `[[company]]`, `[[title]]`, `[[city]]`, `[[state]]`, `[[website]]`, `[[industry]]`, `[[phone]]`, `[[first_line]]`; NEVER `{{...}}`, `{...}`, or `[...]`) and include 2 to 4 flat `{one|other}` spintax word swaps per email.
 - One clear, low pressure ask per email.
 - Use only the saved facts: offers, case studies, numbers and names exactly as saved. Never invent results, clients, prices, features or guarantees. Never say anything on the never-claim list.
 - Give results as a range and include a risk reversal only when the saved facts support it. If the offer has no saved risk reversal, do not make one up.

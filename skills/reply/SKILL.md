@@ -24,6 +24,7 @@ Follow the prospectflo skill and its `references/writing.md`.
 3. **Read the brief.** Call `get_reply_brief`. If the newest message is held for review, tell the user and stop; do not try to recover its text.
 4. **Draft.** Write from the saved facts only, following the reply guide in the brief:
    - Open with the answer. Short, plain, spoken words. No em dashes, no emoji.
+   - Write directly to this one person using their real name and company (do not put `[[variables]]` or `{spintax}` in one-to-one replies).
    - Sell the next step: a quick call or the one saved link. One link at most, and no link in the closing.
    - Asked for a price: give the saved price answer as saved. If none is saved, ask the user.
    - A no with a reason (price, timing, another vendor): the reason, the answer, then the next step.

@@ -11,8 +11,8 @@ The writing guide returned by the tools is the rule. This page is a short remind
 - Each email makes one clear, low pressure ask: a quick call to see if it could work for them, or the saved free resource.
 - Use only the saved facts: offers, case studies, numbers and names exactly as saved. Never invent results, clients, prices, features or guarantees. Never say anything on the never-claim list.
 - When a saved case study supports it, give results as a range and include the offer's saved risk reversal. If the offer has none, do not make one up.
-- Variables use double square brackets, for example `[[first_name]]` or `[[company]]`. Use only the variables the brief lists.
-- Word swaps (spintax) use `{one|other}` on single words only, never inside a variable and never on a number, a name or a claim. Envoy picks one word per lead, so emails do not all read the same. Groups are flat (no group inside a group), every choice has a word, and a subject or body holds 100 groups at most.
+- **Variables (exact format required):** ALWAYS use double square brackets from this exact list: `[[first_name]]`, `[[last_name]]`, `[[company]]`, `[[title]]`, `[[city]]`, `[[state]]`, `[[website]]`, `[[industry]]`, `[[phone]]`, `[[first_line]]` (optional fallback when enabled: `[[company|your company]]`, never on `[[first_line]]` or `[[website]]`). NEVER use `{{...}}`, `{...}`, or `[...]` for variables, and never invent names like `[[company_name]]` or `[[job_title]]`. Curly braces `{one|other}` are only for spintax.
+- **Word swaps (spintax) by default:** Include 2 to 4 natural `{one|other}` swaps in every campaign email (for example `{Hey|Hi|Hello} [[first_name]],` or `{quick|short}`) so emails do not all read the same. Groups must be flat (no group inside a group), every choice must have a word, max 100 groups per subject or body, never inside a `[[variable]]`, and never on a number, a name or a claim.
 - For a bigger change than a word, write a second version of the email instead (up to 5 versions per email). Envoy shows how each version does.
 
 ## First lines
