@@ -93,6 +93,8 @@ Not supported. ProspectFlo works only with the agents above.
 - "Turn on Auto-Reply, or schedule a weekday reply check that asks before sending."
 - "Write a 4 email campaign for dentists in Austin and add some word swaps."
 - "Upload and verify leads from my Google Sheet, or find 200 Instant leads for roofing companies in Texas."
+- "Download Envoy Scout for me, find 500 dentists in Austin, and write personal first lines for them."
+- "Check my Pipeline board and move Dana at Acme to Appointment booked."
 - "How is my Dentists Q1 campaign doing?"
 
 You never need the commands. Plain requests work. The agent shows you what it wrote before it saves anything. Before anything sends, deletes, prepares an inbox checkout order or turns on Auto-Reply, it shows you a preview of exactly what will happen and asks for your yes to that one action.
@@ -109,6 +111,7 @@ You never need the commands. Plain requests work. The agent shows you what it wr
 | Write or rewrite a campaign, add word swaps, configure options, start on your yes | `/prospectflo:campaign` | `$prospectflo:campaign` | `/campaign` |
 | Instant leads, Google Sheet or CSV upload, verify, enrich, Review Queue and first lines | `/prospectflo:leads` | `$prospectflo:leads` | `/leads` |
 | Install, connect or update Envoy Scout; run Build a List | `/prospectflo:scout` | `$prospectflo:scout` | `/scout` |
+| Check your Pipeline (CRM) board, search leads, move cards and manage stages | `/prospectflo:pipeline` | `$prospectflo:pipeline` | `/pipeline` |
 | Campaign results in plain words | `/prospectflo:report` | `$prospectflo:report` | `/report` |
 
 In Grok Build and Cursor, ask in plain words.

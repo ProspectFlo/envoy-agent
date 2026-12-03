@@ -2,7 +2,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "^mcp__plugin_prospectflo_prospectflo__(approve_followup|approve_leads|archive_campaign|archive_lead_list|build_a_list|clear_list_leads|compose_email|discard_unpaid_inbox_order|enrich_leads|import_instant_leads|import_leads|link_list_to_campaign|merge_lead_lists|move_approved_leads|prepare_inbox_checkout|resume_list_run|send_reply|set_auto_reply|start_campaign|upload_and_enrich_list)$",
+        "matcher": "^mcp__plugin_prospectflo_prospectflo__(approve_followup|approve_leads|archive_campaign|archive_lead_list|build_a_list|clear_list_leads|compose_email|discard_unpaid_inbox_order|enrich_leads|import_instant_leads|import_leads|link_list_to_campaign|merge_lead_lists|move_approved_leads|prepare_inbox_checkout|resume_list_run|save_pipeline_stages|send_reply|set_auto_reply|start_campaign|upload_and_enrich_list)$",
         "hooks": [
           {
             "type": "command",

@@ -98,9 +98,20 @@ Campaign writes (`save_campaign_sequence`, `save_campaign_options`, `save_campai
 - `save_campaign_reply_agent`: update campaign reply instructions (asks first with preview if sending).
 - `preview_list_link`: preview how linking or auto-porting a lead list affects campaign leads and duplicates.
 - `link_list_to_campaign` (**ask first**): link a lead list to a campaign (a list links to one campaign; a campaign can have multiple lists; asks first when linking or porting into a sending campaign).
-- `unlink_list_from_campaign`: unlink one lead list (by `list_id`) or all lists on a campaign (by `campaign_id` alone).
+- `unlink_list_from_campaign`: unlink one lead list (by `list_id`, optionally with `campaign_id` to check the link), or a campaign's only linked list (by `campaign_id` alone). A campaign with several linked lists needs `list_id` for the list to unlink.
 - `start_campaign` (**ask first**): launch a ready campaign after showing inboxes, daily cap, schedule, lead count and copy preview.
 - `pause_campaign`: pause a live sending campaign immediately.
+
+## Pipeline (the board of replied leads)
+
+Envoy is not a CRM. The Pipeline is a simple board for keeping up with leads who replied: stages such as Replied, Interested, Called, Appointment booked and Closed, one card per lead. A lead is in one stage at a time, and Leads, Campaign Leads and the Enbox show that same stage. A card moves forward by itself when a lead replies or is marked interested or booked; a stage a person chose holds until something new happens. Moving a card never changes a tag, an Enbox label or any sending.
+
+- `get_pipeline`: every stage in order with its name, lead count (999+ past that) and newest cards, plus the `revision` needed to save stages. For more cards of a stage, call `get_pipeline_stage_leads`.
+- `get_pipeline_stage_leads`: page through one stage, 50 cards at a time, with the `next_cursor` it gives. A page can be short or empty and still give a cursor.
+- `search_pipeline`: find a lead on the board by name, company, email or phone; a full email address finds its lead anywhere on the board.
+- `get_pipeline_lead`: open one lead: stage, tag, contact details, campaign, emails sent, and the Enbox `thread_id` of its conversation (read it with `get_thread`; answer with the reply skill).
+- `move_pipeline_lead`: put a lead in a stage, or take it off the board with stage `crm_off`. The answer says which stage the card shows in.
+- `save_pipeline_stages`: rename, recolor, reorder, add or remove stages (up to 10) with the `revision` from `get_pipeline`. Only removing a stage asks first (**ask first**): it returns a preview and a `confirmation_token`; show which stages go and how many cards, and **end your turn**. Replied, Interested and Appointment booked can be renamed but never removed.
 
 ## Enbox and Auto-Reply
 

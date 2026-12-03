@@ -1,6 +1,6 @@
 ---
 name: leads
-description: Find, upload, verify, enrich and manage ProspectFlo Envoy leads, work through the Review Queue, merge or move lists, and add personal first lines via Envoy queue or in batches. Use when the user asks for leads, Instant leads, a lead list, CSV or Google Sheet upload, email verification, lead enrichment, approving or dismissing leads, deleting or exporting leads, or first lines.
+description: Find, upload, verify, enrich and manage ProspectFlo Envoy leads, work through the Review Queue, merge or move lists, and add personal first lines in batches using your own AI. Use when the user asks for leads, Instant leads, a lead list, CSV or Google Sheet upload, email verification, lead enrichment, approving or dismissing leads, deleting or exporting leads, or first lines.
 ---
 
 ## Hard limits

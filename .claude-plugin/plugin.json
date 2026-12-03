@@ -1,8 +1,8 @@
 {
   "name": "prospectflo",
   "displayName": "ProspectFlo Envoy",
-  "version": "0.4.0",
-  "description": "Run your ProspectFlo Envoy cold email account from your agent: guided setup, inbox connection guides and checkout preparation, lead lists, Scout targeting, CSV and Google Sheet upload, campaigns, Auto-Reply and the Enbox. You sign in once; the agent acts as you, with your plan's limits.",
+  "version": "0.5.0",
+  "description": "Run your ProspectFlo Envoy cold email account from your agent in plain English: guided setup, inbox guides and checkout prep, Scout download and lead lists, CSV and Google Sheet upload, Review Queue and personal first lines, campaigns, Pipeline board, Auto-Reply and the Enbox. You sign in once; the agent acts as you, with your plan's limits.",
   "author": {
     "name": "ProspectFlo",
     "url": "https://prospectflo.com"
