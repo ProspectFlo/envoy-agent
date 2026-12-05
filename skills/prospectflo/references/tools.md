@@ -16,12 +16,12 @@ Campaign writes (`save_campaign_sequence`, `save_campaign_options`, `save_campai
 
 ## AI agent setup
 
-- `get_ai_agent_setup`: saved business facts (company name, website, what you sell, buyer, pain points, proof, offer, signature, sender name, booking link) and `setup_ready` status.
-- `save_ai_agent_setup`: save or update those business facts so replies and campaign writing stay accurate.
+- `get_ai_agent_setup`: saved business facts (website, company description, named ICPs / who you sell to up to 15, named cold offers up to 15, client results, typed links, price answer, structured objection handlers, never-claim rules, reply settings) and `setup_ready` status.
+- `save_ai_agent_setup`: save or update those business facts (including named ICPs, named offers and structured objection handlers) so replies and campaign writing stay accurate.
 
 ## Inboxes and domain orders
 
-- `get_inbox_status`: connected inboxes, warmup state (`Ready`, `Warming`, `Paused`, `Needs attention`), daily capacity and active sending state.
+- `get_inbox_status`: connected inboxes, warmup state (`Ready`, `Warming`, `Paused`, `Needs attention`), daily capacity and active sending state. For each inbox, `daily_campaign_limit` is the limit set on it and `campaign_limit_today` is what it can send today. An inbox that is new to campaign email can send 5 on its first day and 5 more each day after, never above its limit; after 10 days its full limit applies (`slow_ramp_active`).
 - `get_inbox_connect_guide`: step-by-step instructions and Envoy web app links to connect Gmail, Microsoft 365 or custom SMTP inboxes (never take passwords in chat).
 - `get_inbox_buying_advice`: when to connect existing inboxes vs. buy custom Google Workspace domains or Instant prewarmed inboxes, plus warmup guidance.
 - `check_inbox_domains`: check custom domain availability by brand keyword or exact domain names (pass one or the other, never both), plus reusable owned domains.
@@ -90,12 +90,12 @@ Campaign writes (`save_campaign_sequence`, `save_campaign_options`, `save_campai
 - `create_campaign`: create a new draft campaign with sequence and options (does not start sending).
 - `rename_campaign`: rename an existing campaign.
 - `archive_campaign` (**ask first**): archive a campaign after preview confirmation.
-- `get_campaign_writing_brief`: fetch saved company facts, offer and target summary to write grounded cold email copy.
-- `save_campaign_sequence`: save multi-step cold email subjects and bodies (plain text, variables like `{{first_name}}` and `{{first_line}}`, optional compliant footer; requires preview confirmation if sending).
+- `get_campaign_writing_brief`: fetch saved company facts, named ICPs (up to 15), named offers (up to 15), case studies, links and target summary to write grounded cold email copy.
+- `save_campaign_sequence`: save multi-step cold email subjects and bodies (plain text, variables like `[[first_name]]` and `[[first_line]]`, flat `{one|other}` spintax; requires preview confirmation if sending).
 - `save_campaign_schedule`: update timezone, sending days and send window hours.
-- `save_campaign_options`: configure assigned inboxes, daily limit, auto-port (`auto_port`), stop-on-reply and `auto_reply` toggle (never pick inboxes or a daily limit yourself; asks first when sending or turning `auto_reply` on).
-- `get_campaign_reply_agent`: read a campaign's reply-handling preferences and tone notes.
-- `save_campaign_reply_agent`: update campaign reply instructions (asks first with preview if sending).
+- `save_campaign_options`: configure assigned inboxes, daily limit, stop-on-reply, `group_send`, `unsubscribe_footer` / `unsubscribe_footer_text`, and per-campaign `auto_reply` toggle (never pick inboxes or a daily limit yourself; asks first when sending or turning `auto_reply` on).
+- `get_campaign_reply_agent`: read a campaign's AI reply agent settings (`reply_goal`, `effective_reply_goal`, `offer_id`, `case_study_id`, `price_answer`, typed `links`, structured `objections` up to 10, `never_claim` and inherited defaults).
+- `save_campaign_reply_agent`: update a campaign's AI reply agent settings (`reply_goal`, `offer_id`, `case_study_id`, `price_answer`, typed `links`, structured `objections` up to 10, `never_claim`; asks first with preview if sending).
 - `preview_list_link`: preview how linking or auto-porting a lead list affects campaign leads and duplicates.
 - `link_list_to_campaign` (**ask first**): link a lead list to a campaign (a list links to one campaign; a campaign can have multiple lists; asks first when linking or porting into a sending campaign).
 - `unlink_list_from_campaign`: unlink one lead list (by `list_id`, optionally with `campaign_id` to check the link), or a campaign's only linked list (by `campaign_id` alone). A campaign with several linked lists needs `list_id` for the list to unlink.

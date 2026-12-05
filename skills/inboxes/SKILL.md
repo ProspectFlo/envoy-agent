@@ -21,7 +21,9 @@ Follow the prospectflo skill. Never accept email passwords in chat, and never ch
 
 1. Call `get_inbox_status` first.
 2. Summarize in plain words: how many inboxes are connected, how many are `Ready` vs `Warming`, `Paused` or `Needs attention`, daily sending capacity, and whether outbound sending is active.
-3. For warmup rules or deliverability tips, check `get_inbox_buying_advice` or `search_help`.
+3. **Slow start for campaigns.** An inbox that is new to campaign email can send 5 on its first day and 5 more each day after, never above its daily limit. After 10 days its full daily limit applies. An inbox that sent no campaign email for about two weeks starts over. While a slow start lasts, `slow_ramp_active` is true and `campaign_limit_today` is lower than `daily_campaign_limit`. Give today's number as the most a `Ready`, unpaused inbox can send today, and the daily limit as where it is heading. `campaign_capacity_today` is the account's total for today; `daily_campaign_capacity` is the total once every inbox has finished its slow start. Never call a slow start a fault. The user can turn it off for one inbox, or for all, in Inboxes & Infrastructure in the Envoy web app.
+4. **Sender name and reply address.** Each inbox sends with its own first name, last name, reply-to address and signature. A blank one uses the account's default. On an inbox connected with Microsoft sign-in, Microsoft sets the sender name. The user sets these in Inboxes & Infrastructure in the Envoy web app.
+5. For warmup rules or deliverability tips, check `get_inbox_buying_advice` or `search_help`.
 
 ## 2. Connect an existing inbox
 

@@ -5,14 +5,15 @@ Start every onboarding run with an automatic account audit (`get_account_overvie
 ## 1. AI agent setup
 
 - Read it with `get_ai_agent_setup`. It lists which basic items are still missing and gives the revision number a save needs.
-- Ask the user for each missing item: website, a short company description, the cold offer, client results, links, sender background, the price answer, common objections with their answers, and claims never to make.
+- Ask the user for each missing item: website, a short company description, who you sell to (named ICPs, up to 15), named cold offers (up to 15), client results, links, sender background, the price answer, structured objection handlers (objection and answer), and claims never to make.
 - Client results and offers must be the user's real facts. If the user has none yet, leave the field empty and say so.
-- Save with `save_ai_agent_setup`. Send only the fields that change. A list field sent replaces the whole list, so send every offer, not only the new one.
+- Save with `save_ai_agent_setup`. Send only the fields that change. A list field sent replaces the whole list, so send every ICP or offer, not only the new one.
 - If the save returns `conflict`, read the setup again and redo the change on the new revision.
 
 ## 2. Inboxes
 
 - Always check `get_inbox_status` first. Show connected count, warmup readiness (`Ready`, `Warming`, `Paused`, `Needs attention`) and daily capacity.
+- An inbox that is new to campaign email can send 5 on its first day and 5 more each day after, never above its daily limit; after 10 days its full daily limit applies. Tell the user today's number (`campaign_capacity_today`) as well as the full daily capacity, so a small first week is expected and not a surprise.
 - **Connect existing inboxes:** call `get_inbox_connect_guide` and share the steps and direct web app links (Gmail App Password, Microsoft OAuth link, or custom SMTP). Never accept passwords in chat. Re-check `get_inbox_status` after the user connects.
 - **Buy new inboxes:** explain options with `get_inbox_buying_advice`, then either check custom domains (`check_inbox_domains`) or list Instant prewarmed domains (`list_instant_inboxes`), call `quote_inbox_order`, and call `prepare_inbox_checkout` for a preview + confirmation token. Only after a yes in the next turn, call `prepare_inbox_checkout` with the token and give the user the Stripe Checkout link so they complete payment themselves.
 

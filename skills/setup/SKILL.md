@@ -38,7 +38,7 @@ Run these read-only checks right away so the user sees the exact state of their 
 
 ## Step 1: Business facts (if missing)
 
-- From `get_ai_agent_setup`, list only what is still missing (website, company description, cold offer, client results, booking link, price answer, objections, never-claim rules).
+- From `get_ai_agent_setup`, list only what is still missing (website, company description, who you sell to / ICP, named cold offer, client results, links, price answer, objection handlers, never-claim rules).
 - Ask the user for those facts in one short message. Never guess a missing fact.
 - Show a clean summary of what you will save, ask, and save with `save_ai_agent_setup` using the revision you read.
 
