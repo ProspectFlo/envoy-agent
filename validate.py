@@ -54,6 +54,7 @@ TASK_SKILLS = (
     "autoreply",
     "campaign",
     "inbox",
+    "inbox-setup",
     "inboxes",
     "leads",
     "pipeline",
@@ -61,6 +62,7 @@ TASK_SKILLS = (
     "report",
     "scout",
     "setup",
+    "swarm",
 )
 # Every task skill states these rules in its own words, so they hold when it runs alone.
 TASK_SKILL_RULES = (
@@ -120,14 +122,32 @@ TASK_RULES = {
         "skills/prospectflo/SKILL.md",
         "skills/campaign/SKILL.md",
         "skills/inboxes/SKILL.md",
+        "skills/inbox-setup/SKILL.md",
+        "skills/swarm/SKILL.md",
         "skills/autoreply/SKILL.md",
         "skills/prospectflo/references/tools.md",
     ),
     "`prepare_inbox_checkout`": (
         "skills/inboxes/SKILL.md",
+        "skills/inbox-setup/SKILL.md",
         "skills/prospectflo/references/tools.md",
     ),
-    "Never ask for or accept an email password": ("skills/inboxes/SKILL.md",),
+    "Never ask for or accept an email password": (
+        "skills/inboxes/SKILL.md",
+        "skills/inbox-setup/SKILL.md",
+    ),
+    # The swarm (operator, 7 Dec 2026): one yes covers its plan, never a send, an order or a delete.
+    "A plan may hold only work that emails no one, buys nothing and deletes no lead": (
+        "skills/swarm/SKILL.md",
+    ),
+    "Run at most three at a time": ("skills/swarm/SKILL.md",),
+    # Live run, 7 Dec 2026: moving a lead the account already had takes it out of its campaign.
+    "Never grade, move, approve or write a first line for a lead the account already had.": (
+        "skills/swarm/SKILL.md",
+    ),
+    "Never pick inboxes or a daily limit yourself, not even the default.": (
+        "skills/swarm/SKILL.md",
+    ),
     "`set_auto_reply`": (
         "skills/autoreply/SKILL.md",
         "skills/prospectflo/references/tools.md",

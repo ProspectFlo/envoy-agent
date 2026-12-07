@@ -1,6 +1,6 @@
 # ProspectFlo Envoy for coding agents
 
-Run your ProspectFlo Envoy cold email account from the coding agent you already use. Ask your agent to set up your account, guide inbox connections or prepare an inbox checkout link, upload and verify leads, build a lead list, write and run a campaign, manage Auto-Reply, or answer a reply in the Enbox. The agent works as you, with your plan's limits, after you sign in once.
+Run your ProspectFlo Envoy cold email account from the coding agent you already use. Run the Cold Email Swarm and a team of sub agents turns one target into a ready draft campaign: leads found, verified and graded, a personal first line on each pick, and a full sequence, written by your own agent. Or ask your agent to set up your account, guide inbox connections or prepare an inbox checkout link, upload and verify leads, build a lead list, write and run a campaign, manage Auto-Reply, or answer a reply in the Enbox. The agent works as you, with your plan's limits, after you sign in once.
 
 You need a ProspectFlo plan (the 7-day trial works). Using an agent with Envoy is covered by the terms at https://prospectflo.com/terms#ai-agents.
 
@@ -86,7 +86,9 @@ Not supported. ProspectFlo works only with the agents above.
 
 ### Try asking
 
+- "Swarm 2,000 dentists in Texas."
 - "Set up my ProspectFlo account."
+- "I have no inboxes yet. Get me ready to send."
 - "Check my sending inboxes, or quote 3 new Google Workspace inboxes."
 - "Any new replies? Show me who wrote back."
 - "Answer Dana at Acme and suggest a quick call on Thursday."
@@ -97,13 +99,15 @@ Not supported. ProspectFlo works only with the agents above.
 - "Check my Pipeline board and move Dana at Acme to Appointment booked."
 - "How is my Dentists Q1 campaign doing?"
 
-You never need the commands. Plain requests work. The agent shows you what it wrote before it saves anything. Before anything sends, deletes, prepares an inbox checkout order or turns on Auto-Reply, it shows you a preview of exactly what will happen and asks for your yes to that one action.
+You never need the commands. Plain requests work. The agent shows you what it wrote before it saves anything. The one exception is the swarm: you say yes once to its plan, it saves its work as lists and a draft campaign that is not started, and then shows you everything it wrote. Before anything sends, deletes, prepares an inbox checkout order or turns on Auto-Reply, it shows you a preview of exactly what will happen and asks for your yes to that one action.
 
 ## Commands
 
 | What it does | Claude Code | Codex | Antigravity |
 |---|---|---|---|
+| The Cold Email Swarm. One plan, one yes, then sub agents find, verify and grade leads, write first lines and a sequence, and leave a draft campaign | `/prospectflo:swarm` | `$prospectflo:swarm` | `/swarm` |
 | Full account audit and step-by-step setup, from business facts to first campaign | `/prospectflo:setup` | `$prospectflo:setup` | `/setup` |
+| First inboxes, step by step. Connect your own, or order new ones and only pay | `/prospectflo:inbox-setup` | `$prospectflo:inbox-setup` | `/inbox-setup` |
 | Check inbox health, get connection guides, or quote and prepare inbox checkout | `/prospectflo:inboxes` | `$prospectflo:inboxes` | `/inboxes` |
 | Turn on guarded Auto-Reply or schedule an approval-first reply check | `/prospectflo:autoreply` | `$prospectflo:autoreply` | `/autoreply` |
 | Your new replies as a short list; open, compose or manage threads | `/prospectflo:inbox` | `$prospectflo:inbox` | `/inbox` |
@@ -120,7 +124,7 @@ In Grok Build and Cursor, ask in plain words.
 
 Keep your agent's approval prompts on for ProspectFlo: it asks you before anything sends or deletes.
 
-The agent asks for your yes before it starts a campaign, adds leads to a campaign that is sending, updates a campaign that is sending, prepares an inbox checkout order or discards an unpaid one, turns on Auto-Reply, deletes or archives a list or campaign, approves a follow-up, composes a new email or sends a reply. It shows you what it wrote before it saves or sends it. When it sends a reply for you, that conversation becomes yours: Envoy's automatic replies and AI follow-ups stop on it until you hand it back.
+The agent asks for your yes before it starts a campaign, adds leads to a campaign that is sending, updates a campaign that is sending, prepares an inbox checkout order or discards an unpaid one, turns on Auto-Reply, deletes or archives a list or campaign, approves a follow-up, composes a new email or sends a reply. It shows you what it wrote before it saves or sends it. The swarm asks once for its whole plan, and that plan never sends an email, orders an inbox or deletes a lead; each of those still needs its own yes. When it sends a reply for you, that conversation becomes yours: Envoy's automatic replies and AI follow-ups stop on it until you hand it back.
 
 In Claude Code, the plugin also makes Claude Code itself ask you before each of those actions.
 
