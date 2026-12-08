@@ -1,6 +1,6 @@
 # ProspectFlo Envoy for coding agents
 
-Run your ProspectFlo Envoy cold email account from the coding agent you already use. Run the Cold Email Swarm and a team of sub agents turns one target into a ready draft campaign: leads found, verified and graded, a personal first line on each pick, and a full sequence, written by your own agent. Or ask your agent to set up your account, guide inbox connections or prepare an inbox checkout link, upload and verify leads, build a lead list, write and run a campaign, manage Auto-Reply, or answer a reply in the Enbox. The agent works as you, with your plan's limits, after you sign in once.
+Run your ProspectFlo Envoy cold email account from the coding agent you already use. Run the Cold Email Swarm and watch a team of sub agents turn one target into a ready campaign on a live Swarm board: leads found by the thousand, verified and graded, strategists arguing the best pitch, agents playing your buyers grading each email, the winner saved with a personal first line on each pick, all by your own agent. Or ask your agent to set up your account, guide inbox connections or prepare an inbox checkout link, upload and verify leads, build a lead list, write and run a campaign, manage Auto-Reply, or answer a reply in the Enbox. The agent works as you, with your plan's limits, after you sign in once.
 
 You need a ProspectFlo plan (the 7-day trial works). Using an agent with Envoy is covered by the terms at https://prospectflo.com/terms#ai-agents.
 
@@ -89,6 +89,7 @@ Not supported. ProspectFlo works only with the agents above.
 - "Swarm 2,000 dentists in Texas."
 - "Set up my ProspectFlo account."
 - "I have no inboxes yet. Get me ready to send."
+- "Connect my 12 Google inboxes for me."
 - "Check my sending inboxes, or quote 3 new Google Workspace inboxes."
 - "Any new replies? Show me who wrote back."
 - "Answer Dana at Acme and suggest a quick call on Thursday."
@@ -105,9 +106,10 @@ You never need the commands. Plain requests work. The agent shows you what it wr
 
 | What it does | Claude Code | Codex | Antigravity |
 |---|---|---|---|
-| The Cold Email Swarm. One plan, one yes, then sub agents find, verify and grade leads, write first lines and a sequence, and leave a draft campaign | `/prospectflo:swarm` | `$prospectflo:swarm` | `/swarm` |
+| The Cold Email Swarm. One plan, one yes, then you watch sub agents find, verify and grade leads, argue the pitch, test the emails on simulated buyers, write first lines, and leave a draft campaign. It can also check your Enbox on a schedule | `/prospectflo:swarm` | `$prospectflo:swarm` | `/swarm` |
 | Full account audit and step-by-step setup, from business facts to first campaign | `/prospectflo:setup` | `$prospectflo:setup` | `/setup` |
-| First inboxes, step by step. Connect your own, or order new ones and only pay | `/prospectflo:inbox-setup` | `$prospectflo:inbox-setup` | `/inbox-setup` |
+| First inboxes, step by step. Connect your own (walked through, or done for you after your yes), or order new ones and only pay | `/prospectflo:inbox-setup` | `$prospectflo:inbox-setup` | `/inbox-setup` |
+| DNS records for your own sending domains: SPF, DKIM, DMARC and mail routing, checked, then walked through or added for you after your yes | `/prospectflo:dns-setup` | `$prospectflo:dns-setup` | `/dns-setup` |
 | Check inbox health, get connection guides, or quote and prepare inbox checkout | `/prospectflo:inboxes` | `$prospectflo:inboxes` | `/inboxes` |
 | Turn on guarded Auto-Reply or schedule an approval-first reply check | `/prospectflo:autoreply` | `$prospectflo:autoreply` | `/autoreply` |
 | Your new replies as a short list; open, compose or manage threads | `/prospectflo:inbox` | `$prospectflo:inbox` | `/inbox` |
@@ -124,7 +126,7 @@ In Grok Build and Cursor, ask in plain words.
 
 Keep your agent's approval prompts on for ProspectFlo: it asks you before anything sends or deletes.
 
-The agent asks for your yes before it starts a campaign, adds leads to a campaign that is sending, updates a campaign that is sending, prepares an inbox checkout order or discards an unpaid one, turns on Auto-Reply, deletes or archives a list or campaign, approves a follow-up, composes a new email or sends a reply. It shows you what it wrote before it saves or sends it. The swarm asks once for its whole plan, and that plan never sends an email, orders an inbox or deletes a lead; each of those still needs its own yes. When it sends a reply for you, that conversation becomes yours: Envoy's automatic replies and AI follow-ups stop on it until you hand it back.
+The agent asks for your yes before it starts a campaign, adds leads to a campaign that is sending, updates a campaign that is sending, prepares an inbox checkout order or discards an unpaid one, turns on Auto-Reply, deletes or archives a list or campaign, approves a follow-up, composes a new email or sends a reply. It shows you what it wrote before it saves or sends it. Before it connects inboxes for you with its own browser, it tells you what it will do and asks for your yes. The swarm asks once for its whole plan, and that plan never sends an email, orders an inbox or deletes a lead; each of those still needs its own yes. When it sends a reply for you, that conversation becomes yours: Envoy's automatic replies and AI follow-ups stop on it until you hand it back.
 
 In Claude Code, the plugin also makes Claude Code itself ask you before each of those actions.
 
@@ -134,7 +136,9 @@ In Claude Code, the plugin also makes Claude Code itself ask you before each of 
 
 **How do I disconnect?** Open Envoy, go to Settings, then Security, then Connected AI apps, and choose Disconnect next to the app. Access ends at once. You can also uninstall the plugin from your agent.
 
-**What can it not do?** It never accepts your email passwords or signs in to your email accounts for you, and it never charges a card, changes your plan, cancels subscriptions, issues refunds or changes team members. When you ask for new inboxes, it can check domains, quote an order and prepare a Stripe Checkout link so you only complete payment yourself. For inbox connections, it gives step-by-step instructions and direct links to the Envoy web app at https://prospectflo.com. With your yes, it downloads the Envoy Scout installer for your computer from downloads.prospectflo.com, checks it is signed by PHM Group LLC, and opens it; you finish the install and connect Scout from its own screen. Scout updates itself; the plugin never replaces it. It will not look inside, copy or change ProspectFlo or Envoy Scout code or files, or this plugin, and it will not explain how Envoy works inside.
+**What can it not do?** It never asks for your email password, and it never charges a card, changes your plan, cancels subscriptions, issues refunds or changes team members. If you ask it to connect inboxes for you, it can do that in a browser it controls: it creates an app password on your email provider's page and enters it in Envoy, or uploads your inbox file to Envoy. It sees those app passwords while it moves them and keeps them nowhere. You sign in, pass any 2-step check and turn on 2-Step Verification yourself. Otherwise it walks you through the same steps. When you ask for new inboxes, it can check domains, quote an order and prepare a Stripe Checkout link so you only complete payment yourself. For inbox connections you do yourself, it gives step-by-step instructions and direct links to the Envoy web app at https://prospectflo.com. With your yes, it downloads the Envoy Scout installer for your computer from downloads.prospectflo.com, checks it is signed by PHM Group LLC, and opens it; you finish the install and connect Scout from its own screen. Scout updates itself; the plugin never replaces it. It will not look inside, copy or change ProspectFlo or Envoy Scout code or files, or this plugin, and it will not explain how Envoy works inside. If you ask it to set up Envoy Scout for you, it sends you Scout's terms and asks if you agree, then downloads, checks, installs and connects Scout on your computer. If you ask it to set up DNS records for your own sending domain, it shows you the records, asks, then adds SPF, DKIM and DMARC at your DNS host in a browser it controls; it never deletes a record, changes name servers or buys anything, and you sign in yourself.
+
+**What is the Swarm board?** A page the swarm opens on your own computer, in Envoy's own look, with three parts: every agent at its terminal, wired to the orchestrator (click an agent to read its conversation), the ready leads (verified, with a personal first line), and the email simulator, where agents playing your buyers grade each email. It stays on your computer and is sent nowhere. The buyer grades are a simulation by AI agents, not real replies.
 
 **Where do I see what it did?** In the Envoy web app. After every save the agent tells you which screen to open: Leads, Build a List, Enbox, Campaigns, AI agent or Inboxes & Infrastructure.
 

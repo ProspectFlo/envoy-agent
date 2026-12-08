@@ -23,6 +23,7 @@ Campaign writes (`save_campaign_sequence`, `save_campaign_options`, `save_campai
 
 - `get_inbox_status`: connected inboxes, warmup state (`Ready`, `Warming`, `Paused`, `Needs attention`), daily capacity and active sending state. For each inbox, `daily_campaign_limit` is the limit set on it and `campaign_limit_today` is what it can send today. An inbox that is new to campaign email can send 5 on its first day and 5 more each day after, never above its limit; after 10 days its full limit applies (`slow_ramp_active`).
 - `get_inbox_connect_guide`: step-by-step instructions and Envoy web app links to connect Gmail, Microsoft 365 or custom SMTP inboxes (never take passwords in chat).
+- `get_inbox_dns_records`: the SPF, DKIM, DMARC and mail routing records an inbox on the user's own domain needs (type, host, value), and which are there now for domains of connected inboxes. Changes nothing; the `dns-setup` skill says how records get added.
 - `get_inbox_buying_advice`: when to connect existing inboxes vs. buy custom Google Workspace domains or Instant prewarmed inboxes, plus warmup guidance.
 - `check_inbox_domains`: check custom domain availability by brand keyword or exact domain names (pass one or the other, never both), plus reusable owned domains.
 - `list_instant_inboxes`: browse prewarmed domains and inboxes ready right away, with inbox counts, warmup age and pricing.
@@ -46,7 +47,8 @@ Campaign writes (`save_campaign_sequence`, `save_campaign_options`, `save_campai
 - `clear_list_leads` (**ask first**): permanently remove leads from a list after showing the count preview.
 - `export_list_csv`: export a lead list as downloadable CSV output.
 - `search_instant_leads`: search instant B2B leads using structured filters (titles, seniority, company size, industries, location, keywords).
-- `import_instant_leads` (**ask first**): import matched instant leads into a list (asks when importing into a sending campaign; always relay `place_note` cleanly).
+- `import_instant_leads` (**ask first**): import matched instant leads into a list (asks when importing into a sending campaign; always relay `place_note` cleanly). It runs in the background and answers an import id.
+- `get_instant_import`: follow one Instant leads import by its import id: running, done or failed, how many were asked for and added, and why any were left out.
 - `fetch_public_google_sheet`: inspect a public Google Sheet URL and preview columns and row counts before importing.
 - `upload_and_enrich_list` (**ask first**): ingest CSV rows or a fetched Google Sheet into a lead list, verify and optionally enrich contacts (asks first when target is linked to a sending campaign).
 - `verify_list_emails`: run email verification on an uploaded or imported list.

@@ -12,7 +12,7 @@ Start every onboarding run with an automatic account audit (`get_account_overvie
 
 ## 2. Inboxes
 
-For a user with no inboxes yet, the `inbox-setup` skill walks this step one question at a time.
+For a user with no inboxes yet, the `inbox-setup` skill walks this step one question at a time. For inboxes on the user's own domain, the `dns-setup` skill then checks and sets up SPF, DKIM, DMARC and mail routing.
 
 - Always check `get_inbox_status` first. Show connected count, warmup readiness (`Ready`, `Warming`, `Paused`, `Needs attention`) and daily capacity.
 - An inbox that is new to campaign email can send 5 on its first day and 5 more each day after, never above its daily limit; after 10 days its full daily limit applies. Tell the user today's number (`campaign_capacity_today`) as well as the full daily capacity, so a small first week is expected and not a surprise.

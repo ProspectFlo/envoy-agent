@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold Email Swarm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --page: #08080a;
+  --canvas: #1c1c1e;
+  --tile: #232326;
+  --ink: #f5f5f7;
+  --text: #ececef;
+  --muted: #a1a1a6;
+  --line: rgba(255, 255, 255, .1);
+  --tag: rgba(255, 255, 255, .08);
+  --purple: #8067f2;
+  --purple-2: #9a82ff;
+  --purple-soft: rgba(128, 103, 242, .2);
+  --green: #30d158;
+  --green-soft: rgba(48, 209, 88, .14);
+  --red: #ff696f;
+  --red-soft: rgba(255, 105, 111, .14);
+  --amber: #e0a030;
+  --row-shadow: 0 10px 26px rgba(0, 0, 0, .22), 0 2px 7px rgba(0, 0, 0, .15), inset 0 1px 0 rgba(255, 255, 255, .04);
+  --pop-shadow: 0 40px 100px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .06);
+  --pop-surface: #1c1c1e;
+  --scrim: rgba(0, 0, 0, .5);
+  --term: #08080a;
+  --term-text: #f5f5f7;
+  --term-muted: #a1a1a6;
+  --px: #f5f5f7;
+  --px-screen: #2c2c2e;
+  --px-key: #48484a;
+  --px-edge: rgba(255, 255, 255, .16);
+  --grid-dot: rgba(255, 255, 255, .07);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+/* Envoy's dark theme is the board's look. Envoy's light theme applies only when asked for. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #f0f1f3;
+  --canvas: #f7f7f8;
+  --tile: #f7f7f8;
+  --ink: #1c1b22;
+  --text: #28252d;
+  --muted: #74727c;
+  --line: rgba(60, 56, 69, .13);
+  --tag: rgba(60, 56, 69, .07);
+  --purple: #6b52e8;
+  --purple-2: #8a6cff;
+  --purple-soft: rgba(107, 82, 232, .1);
+  --green: #149358;
+  --green-soft: rgba(20, 147, 88, .12);
+  --red: #e5484d;
+  --red-soft: rgba(229, 72, 77, .1);
+  --amber: #a86b00;
+  --row-shadow: 0 9px 24px rgba(34, 31, 44, .065), 0 1px 4px rgba(34, 31, 44, .035), inset 0 1px 0 rgba(255, 255, 255, .94);
+  --pop-shadow: 0 30px 90px rgba(22, 18, 34, .28), 0 4px 16px rgba(22, 18, 34, .1);
+  --pop-surface: #ececef;
+  --scrim: rgba(24, 24, 28, .34);
+  --term: #1c1b22;
+  --px: #1c1b22;
+  --px-screen: #ffffff;
+  --px-key: #c9c8cf;
+  --px-edge: #1c1b22;
+  --grid-dot: rgba(60, 56, 69, .1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { min-height: 100vh; background: var(--page); color: var(--text); font-family: var(--sans); font-size: 13px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+
+header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; flex: none; }
+.brand-mark { width: 34px; height: 34px; flex: none; display: block; border-radius: 9px; }
+.brand-wordmark { display: block; font-size: 15px; line-height: 1.05; letter-spacing: -.025em; font-weight: 600; color: var(--ink); }
+.brand-wordmark .envoy-suffix { color: var(--purple); font-weight: 400; }
+.mission { min-width: 0; padding-left: 16px; border-left: 1px solid var(--line); }
+.mission small { display: block; color: var(--muted); font-size: 11px; }
+.mission h1 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stats { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.tag { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--tag); color: var(--muted); font-size: 11px; white-space: nowrap; }
+.tag b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+.tag.live i { background: var(--purple); animation: blink 1.2s steps(2, start) infinite; }
+.tag.ok i { background: var(--green); }
+.tag.good { background: var(--green-soft); color: var(--green); }
+.tag.bad { background: var(--red-soft); color: var(--red); }
+.tag.brand { background: var(--purple-soft); color: var(--purple); }
+@keyframes blink { to { visibility: hidden; } }
+
+.card { background: var(--canvas); border-radius: 24px; box-shadow: var(--row-shadow); padding: 24px; min-width: 0; }
+.card > h2 { margin: 0 0 16px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
+.card > h2 span { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 11px; }
+
+/* The swarm: pixel art agents at their terminals, wired to the orchestrator. */
+.stage { position: relative; background-color: var(--canvas); background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px); background-size: 16px 16px; }
+.stage > h2 { position: relative; z-index: 2; }
+#wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+#wires path { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 2 4; shape-rendering: crispEdges; }
+#wires path.on { stroke: var(--purple); opacity: .55; }
+.packet { position: absolute; left: 0; top: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--purple); z-index: 1; offset-rotate: 0deg; animation: travel 1.8s linear infinite; }
+@keyframes travel { from { offset-distance: 0%; opacity: 1; } 90% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
+.core-row { position: relative; z-index: 2; display: flex; justify-content: center; margin-bottom: 32px; }
+.core { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; width: min(520px, 100%); padding: 16px; border: 0; border-radius: 4px; background: var(--term); color: var(--term-text); box-shadow: 0 0 0 2px var(--px-edge), 6px 6px 0 0 var(--line); cursor: pointer; text-align: left; transition: transform .18s var(--ease); }
+.core .icon { width: 48px; height: 48px; flex: none; display: block; border-radius: 12px; }
+.core strong { display: block; font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--term-text); }
+.core code { display: block; font-family: var(--mono); font-size: 11px; color: var(--term-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.core code::before { content: "> "; color: var(--purple-2); }
+.agents { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 32px 16px; padding-left: 8px; }
+.agent { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px 8px; border: 0; border-radius: 16px; background: var(--tile); box-shadow: var(--row-shadow); cursor: pointer; text-align: center; min-width: 0; transition: transform .18s var(--ease); }
+.agent:hover, .agent:focus-visible, .core:hover, .core:focus-visible { transform: translateY(-2px); outline: 0; }
+.agent:focus-visible, .var:focus-visible, .x:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(107, 82, 232, .32); }
+.sprite { width: 64px; height: 64px; image-rendering: pixelated; shape-rendering: crispEdges; flex: none; }
+.agent.working .sprite .glyph { animation: blink 1s steps(2, start) infinite; }
+.agent.working .sprite { animation: bob .8s steps(2, start) infinite; }
+@keyframes bob { to { transform: translateY(-2px); } }
+.agent.waiting .sprite { opacity: .45; }
+.agent strong { font-size: 12px; font-weight: 600; color: var(--ink); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.agent small { color: var(--muted); font-size: 11px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.term-line { width: 100%; padding: 4px 8px; border-radius: 4px; background: var(--term); color: var(--term-text); font-family: var(--mono); font-size: 10px; line-height: 16px; height: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.term-line::before { content: "> "; color: var(--purple-2); }
+.agent.working .term-line::after, .core.working code::after { content: "\2588"; margin-left: 2px; color: var(--purple-2); animation: blink 1s steps(2, start) infinite; }
+.agent.done .term-line::before { content: "\2713  "; color: #4cd08a; }
+.agent.blocked .term-line::before { content: "!  "; color: #e0a030; }
+.empty { color: var(--muted); padding: 8px 0; }
+
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.rows { display: flex; flex-direction: column; gap: 8px; max-height: 560px; overflow-y: auto; scrollbar-width: thin; padding: 2px; }
+.lead { padding: 12px 16px; border-radius: 16px; background: var(--tile); box-shadow: var(--row-shadow); animation: rise .5s var(--ease) both; }
+.lead .top { display: flex; align-items: baseline; gap: 8px; }
+.lead strong { font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lead .top small { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lead p { margin: 4px 0 8px; color: var(--text); }
+.lead .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.vars { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.var { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 112px; padding: 8px 16px; border: 0; border-radius: 16px; background: var(--tile); box-shadow: var(--row-shadow); cursor: pointer; text-align: left; }
+.var.sel { background: var(--purple-soft); }
+.var b { font-size: 12px; font-weight: 600; color: var(--ink); }
+.var span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.var.win b::after { content: " winner"; color: var(--green); font-weight: 500; }
+.mail { padding: 16px; border-radius: 16px; background: var(--tile); box-shadow: var(--row-shadow); margin-bottom: 16px; }
+.mail .subj { font-size: 14px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
+.mail .from { color: var(--muted); font-size: 11px; margin: 2px 0 12px; }
+.mail pre { margin: 0; font-family: var(--sans); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); max-height: 280px; overflow-y: auto; }
+.verdict { padding: 12px 16px; border-radius: 16px; background: var(--tile); box-shadow: var(--row-shadow); animation: rise .5s var(--ease) both; }
+.verdict .who { display: flex; gap: 8px; align-items: baseline; }
+.verdict .who b { font-weight: 600; color: var(--ink); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.verdict .who code { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.verdict p { margin: 4px 0 8px; }
+.verdict .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.next { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; padding: 0 8px; flex-wrap: wrap; }
+.next b { color: var(--ink); font-weight: 600; }
+.next small { margin-left: auto; }
+
+/* An agent's conversation, as a terminal in Envoy's pop sheet. */
+.scrim { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: var(--scrim); }
+.scrim[hidden] { display: none; }
+.sheet { width: min(720px, 100%); max-height: min(720px, calc(100vh - 48px)); display: grid; grid-template-rows: auto minmax(0, 1fr); border-radius: 28px; background: var(--pop-surface); box-shadow: var(--pop-shadow); overflow: hidden; }
+.sheet-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 16px; align-items: center; padding: 24px 24px 16px; }
+.sheet-head strong { display: block; font-size: 16px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+.sheet-head small { display: block; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--tag); color: var(--muted); cursor: pointer; font-size: 16px; line-height: 1; }
+.log { margin: 0 24px 24px; padding: 16px; border-radius: 8px; background: var(--term); color: var(--term-text); font-family: var(--mono); font-size: 12px; line-height: 1.6; overflow-y: auto; min-height: 240px; }
+.log div { white-space: pre-wrap; overflow-wrap: anywhere; padding: 2px 0; }
+.log .run { color: var(--term-muted); }
+.log .run::before { content: "$ "; color: var(--purple-2); }
+.log .say::before { content: "> "; color: var(--purple-2); }
+.log .ok { color: #4cd08a; }
+.log .hash { color: var(--term-muted); }
+.log .hash::before { content: "# "; }
+.log .cursor::after { content: "\2588"; margin-left: 4px; color: var(--purple-2); animation: blink 1s steps(2, start) infinite; }
+
+@media (max-width: 860px) {
+  .two { grid-template-columns: 1fr; }
+  .stats { margin-left: 0; }
+  .wrap { padding: 16px; }
+  .agents { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 24px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img class="brand-mark" width="34" height="34" alt="" src="data:image/webp;base64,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"><span class="brand-wordmark">ProspectFlo<span class="envoy-suffix">:Envoy</span></span></div>
+    <div class="mission"><small>Cold Email Swarm</small><h1 id="mission">Waiting for the swarm</h1></div>
+    <div class="stats">
+      <span class="tag live" id="t-phase"><i></i><span id="phase">Standing by</span></span>
+      <span class="tag"><b id="n-found">0</b> found</span>
+      <span class="tag"><b id="n-ready">0</b> ready</span>
+      <span class="tag"><b id="clock">00:00</b></span>
+      <span class="tag">Envoy AI used <b>0</b></span>
+    </div>
+  </header>
+
+  <section class="card stage" id="stage">
+    <svg id="wires" aria-hidden="true"></svg>
+    <h2>The swarm <span id="agent-count">0 agents</span></h2>
+    <div class="core-row">
+      <button class="core" id="core" type="button" data-id="command">
+        <img class="icon" id="core-icon" width="48" height="48" alt="">
+        <span><strong>orchestrator</strong><code id="core-line">waiting for the mission</code></span>
+      </button>
+    </div>
+    <div class="agents" id="agents"><div class="empty">Agents appear here as they launch. Click one to read its conversation.</div></div>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <h2>Ready leads <span id="ready-count">verified and personalized</span></h2>
+      <div class="rows" id="leads"><div class="empty">Leads land here once their email is verified and their first line is written.</div></div>
+    </section>
+    <section class="card">
+      <h2>Email simulator <span id="sim-count">agents playing your buyers</span></h2>
+      <div class="vars" id="vars"></div>
+      <div id="mail"></div>
+      <div class="rows" id="verdicts"><div class="empty">Each email is read cold by agents playing your buyers. Their verdicts land here.</div></div>
+    </section>
+  </div>
+
+  <div class="next"><span id="next">Keep this open. The swarm reports here as it works.</span><small>Your own AI agents do this work. Nothing is emailed until you say start. Buyer grades are a simulation.</small></div>
+</div>
+
+<div class="scrim" id="scrim" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-name">
+    <div class="sheet-head">
+      <span id="sheet-sprite"></span>
+      <span><strong id="sheet-name"></strong><small id="sheet-job"></small></span>
+      <span class="tag" id="sheet-status"></span>
+      <button class="x" id="sheet-close" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="log" id="log"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  // The orchestrator wears the same Envoy logo as the header.
+  document.getElementById("core-icon").src = document.querySelector(".brand-mark").src;
+  var PHASE = { hunt: "Hunting leads", verify: "Verifying emails", grade: "Grading fit", debate: "Arguing the pitch", simulate: "Simulating inboxes", write: "Writing first lines", inboxes: "Connecting inboxes", ready: "Ready to launch" };
+  // A 16 by 16 pixel terminal whose 8 by 6 screen shows the glyph of the agent's job.
+  var BODY = [
+    "................", "...kkkkkkkkkk...", "..kwwwwwwwwwwk..", "..kw........wk..", "..kw........wk..", "..kw........wk..",
+    "..kw........wk..", "..kw........wk..", "..kw........wk..", "..kwwwwwwwwwwk..", "...kkkkkkkkkk...", ".....kk..kk.....",
+    "....kkkkkkkk....", "...kggggggggk...", "...kkkkkkkkkk...", "................"
+  ];
+  var GLYPH = {
+    hunter: ["...pp...", ".p....p.", "p..pp..p", "p..pp..p", ".p....p.", "...pp..."],
+    checker: [".......p", "......pp", "p....pp.", "pp..pp..", ".pppp...", "..pp...."],
+    grader: ["...pp...", "..p..p..", ".p....p.", ".pppppp.", ".p....p.", ".p....p."],
+    strategist: [".pppppp.", "p......p", "p.p..p.p", "p......p", ".pppppp.", "..p....."],
+    buyer: ["pppppppp", "pp....pp", "p.p..p.p", "p..pp..p", "p......p", "pppppppp"],
+    writer: ["pppppp..", "........", "pppp....", "........", "pppppppp", "......pp"],
+    enricher: ["...pp...", "...pp...", "pppppppp", "pppppppp", "...pp...", "...pp..."],
+    editor: ["......pp", ".....pp.", "....pp..", "...pp...", ".ppp....", "pp......"],
+    agent: ["........", ".pp..pp.", ".pp..pp.", "........", ".pppppp.", "........"]
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = "http://www.w3.org/2000/svg";
+  var feeds = {}, squads = [], shownLead = {}, emails = {}, scores = {}, selected = null, winner = null, openId = null;
+  var startedAt = null, firstSeen = Date.now(), stopped = false, finishedAt = null, counters = {}, timers = {};
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined && text !== null) n.textContent = String(text); return n; }
+  function text(v, limit) { return typeof v === "string" ? v.slice(0, limit || 400) : ""; }
+  function num(v) { var n = Number(v); return isFinite(n) && n > 0 ? Math.floor(n) : 0; }
+  function fmt(n) { return n.toLocaleString("en-US"); }
+  function role(squad) {
+    var r = text(squad.role, 20) || text(squad.id, 40);
+    if (/hunt/.test(r)) return "hunter";
+    if (/check|verif/.test(r)) return "checker";
+    if (/grad/.test(r)) return "grader";
+    if (/strat|war/.test(r)) return "strategist";
+    if (/buyer|sim/.test(r)) return "buyer";
+    if (/edit|proof/.test(r)) return "editor";
+    if (/line|writ/.test(r)) return "writer";
+    if (/enrich/.test(r)) return "enricher";
+    return "agent";
+  }
+  function sprite(kind, status) {
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 16 16"); svg.setAttribute("class", "sprite"); svg.setAttribute("aria-hidden", "true");
+    function px(x, y, fill, cls) {
+      var r = document.createElementNS(NS, "rect");
+      r.setAttribute("x", x); r.setAttribute("y", y); r.setAttribute("width", 1); r.setAttribute("height", 1);
+      r.setAttribute("fill", fill); if (cls) r.setAttribute("class", cls); svg.appendChild(r);
+    }
+    BODY.forEach(function (row, y) {
+      for (var x = 0; x < 16; x += 1) {
+        var c = row.charAt(x);
+        if (c === "k") px(x, y, "var(--px)");
+        else if (c === "w" || (c === "." && y > 2 && y < 9 && x > 3 && x < 12)) px(x, y, "var(--px-screen)");
+        else if (c === "g") px(x, y, "var(--px-key)");
+      }
+    });
+    var glyph = status === "done" ? GLYPH.checker : (GLYPH[kind] || GLYPH.agent);
+    var ink = status === "done" ? "var(--green)" : status === "blocked" ? "var(--amber)" : "var(--purple)";
+    glyph.forEach(function (row, y) { for (var x = 0; x < 8; x += 1) if (row.charAt(x) === "p") px(x + 4, y + 3, ink, "glyph"); });
+    return svg;
+  }
+  function countTo(id, target) {
+    var node = $(id), from = counters[id] || 0;
+    if (from === target) return;
+    counters[id] = target;
+    var start = Date.now(), span = Math.min(1200, 300 + Math.abs(target - from) * 3);
+    if (timers[id]) clearInterval(timers[id]);
+    timers[id] = setInterval(function () {
+      var p = Math.min(1, (Date.now() - start) / span), e = 1 - Math.pow(1 - p, 3);
+      node.textContent = fmt(Math.round(from + (target - from) * e));
+      if (p >= 1) { clearInterval(timers[id]); timers[id] = null; }
+    }, 32);
+  }
+
+  function lineOf(item) {
+    if (!item || typeof item !== "object") return "";
+    if (item.type === "lead") return "graded " + text(item.grade, 2) + (num(item.score) ? " " + num(item.score) : "") + "  " + text(item.company, 60) + (text(item.why, 80) ? "  " + text(item.why, 80) : "");
+    if (item.type === "ready") return "ready  " + text(item.company, 60);
+    if (item.type === "verdict") return "email " + text(item.variant, 8) + "  " + (Number(item.score) || 0) + "/10  " + text(item.quote, 160);
+    if (item.type === "email") return "email " + text(item.variant, 8) + " drafted  " + text(item.subject, 80);
+    return text(item.text, 600);
+  }
+  function lastLine(id) { var items = feeds[id] || []; return items.length ? lineOf(items[items.length - 1]) : ""; }
+
+  function renderAgents() {
+    var box = $("agents"), key = JSON.stringify(squads) + "|" + squads.map(function (s) { return lastLine(s.id); }).join("|") + "|" + lastLine("command") + stopped;
+    if (box.dataset.key === key) return;
+    box.dataset.key = key;
+    var list = squads.filter(function (s) { return s.id !== "command"; });
+    $("agent-count").textContent = list.length + (list.length === 1 ? " agent" : " agents");
+    box.textContent = "";
+    if (!list.length) box.appendChild(el("div", "empty", "Agents appear here as they launch. Click one to read its conversation."));
+    list.slice(0, 40).forEach(function (squad) {
+      var status = /^(working|done|blocked|waiting)$/.test(squad.status) ? squad.status : "waiting";
+      var b = el("button", "agent " + status); b.type = "button"; b.dataset.id = squad.id; b.title = "Read this agent's conversation";
+      b.appendChild(sprite(role(squad), status));
+      b.appendChild(el("strong", "", text(squad.name, 40)));
+      b.appendChild(el("small", "", text(squad.job, 80)));
+      b.appendChild(el("span", "term-line", lastLine(squad.id) || text(squad.note, 80) || status));
+      box.appendChild(b);
+    });
+    var command = squads.filter(function (s) { return s.id === "command"; })[0];
+    var busy = list.some(function (s) { return s.status === "working"; });
+    $("core").className = "core" + (busy && !stopped ? " working" : "");
+    $("core-line").textContent = lastLine("command") || (command && text(command.note, 80)) || (list.length ? "running the swarm" : "waiting for the mission");
+    requestAnimationFrame(drawWires);
+  }
+  function drawWires() {
+    var stage = $("stage"), svg = $("wires"), box = stage.getBoundingClientRect(), core = $("core").getBoundingClientRect();
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    Array.prototype.slice.call(stage.querySelectorAll(".packet")).forEach(function (p) { p.remove(); });
+    svg.setAttribute("viewBox", "0 0 " + Math.round(box.width) + " " + Math.round(box.height));
+    var cx = Math.round(core.left - box.left + core.width / 2), cy = Math.round(core.bottom - box.top), trunk = 12, rows = {};
+    function line(d, on) { var path = document.createElementNS(NS, "path"); path.setAttribute("d", d); if (on) path.setAttribute("class", "on"); svg.appendChild(path); }
+    var nodes = Array.prototype.slice.call(stage.querySelectorAll(".agent")).map(function (node) {
+      var r = node.getBoundingClientRect(), a = { node: node, x: Math.round(r.left - box.left + r.width / 2), y: Math.round(r.top - box.top), on: node.classList.contains("working") };
+      (rows[a.y] = rows[a.y] || []).push(a);
+      return a;
+    });
+    var tops = Object.keys(rows).map(Number).sort(function (a, b) { return a - b; });
+    if (!tops.length) return;
+    var first = tops[0] - 12;
+    line("M" + cx + " " + cy + " V" + first, true);
+    tops.forEach(function (top, i) {
+      var bus = top - 12, xs = rows[top].map(function (a) { return a.x; });
+      var from = i === 0 ? Math.min(cx, Math.min.apply(null, xs)) : trunk, to = Math.max(i === 0 ? cx : trunk, Math.max.apply(null, xs));
+      line("M" + from + " " + bus + " H" + to);
+      if (i > 0) line("M" + trunk + " " + first + " V" + bus);
+      rows[top].forEach(function (a) { line("M" + a.x + " " + bus + " V" + a.y, a.on); });
+    });
+    if (tops.length > 1) line("M" + trunk + " " + first + " H" + Math.min(cx, Math.min.apply(null, rows[tops[0]].map(function (a) { return a.x; }))));
+    if (stopped || !(window.CSS && CSS.supports && CSS.supports("offset-path", "path('M0 0 H1')"))) return;
+    nodes.forEach(function (a, i) {
+      if (!a.on) return;
+      var bus = a.y - 12, d = "M" + a.x + " " + a.y + " V" + bus;
+      d += a.y === tops[0] ? " H" + cx + " V" + cy : " H" + trunk + " V" + first + " H" + cx + " V" + cy;
+      var packet = el("i", "packet");
+      packet.style.offsetPath = "path('" + d + "')";
+      packet.style.animationDelay = (i * 0.37 % 1.8) + "s";
+      stage.appendChild(packet);
+    });
+  }
+
+  function tagEl(cls, label) { return el("span", "tag " + cls, label); }
+  function renderLeads() {
+    var box = $("leads");
+    Object.keys(feeds).forEach(function (id) {
+      (feeds[id] || []).forEach(function (item, i) {
+        if (!item || item.type !== "ready") return;
+        var key = id + ":" + i;
+        if (shownLead[key]) return;
+        shownLead[key] = true;
+        var e = box.querySelector(".empty"); if (e) e.remove();
+        var row = el("div", "lead"), top = el("div", "top");
+        top.appendChild(el("strong", "", text(item.company, 80) || "Company"));
+        top.appendChild(el("small", "", [text(item.title, 60), text(item.city, 40)].filter(Boolean).join(" · ")));
+        row.appendChild(top);
+        if (text(item.first_line, 300)) row.appendChild(el("p", "", text(item.first_line, 300)));
+        var tags = el("div", "tags");
+        if (item.verified !== false) tags.appendChild(tagEl("good", "Verified"));
+        if (item.enriched === true) tags.appendChild(tagEl("brand", "Enriched"));
+        if (text(item.first_line, 10)) tags.appendChild(tagEl("", "Personalized"));
+        if (item.edited === true) tags.appendChild(tagEl("", "Proofread"));
+        if (/^[AB]$/.test(item.grade)) tags.appendChild(tagEl("", "Grade " + item.grade + (num(item.score) ? " · " + num(item.score) : "")));
+        row.appendChild(tags);
+        box.insertBefore(row, box.firstChild);
+        while (box.children.length > 60) box.removeChild(box.lastChild);
+      });
+    });
+  }
+
+  function collectSim() {
+    emails = {}; scores = {}; var verdicts = [];
+    Object.keys(feeds).forEach(function (id) {
+      (feeds[id] || []).forEach(function (item) {
+        if (!item || typeof item !== "object") return;
+        if (item.type === "email" && text(item.variant, 8)) emails[text(item.variant, 8)] = item;
+        if (item.type === "verdict" && text(item.variant, 8)) {
+          var v = text(item.variant, 8), s = scores[v] || (scores[v] = { sum: 0, n: 0, replies: 0 });
+          s.sum += Math.max(0, Math.min(10, Number(item.score) || 0)); s.n += 1; if (item.reply === true) s.replies += 1;
+          verdicts.push(item);
+        }
+      });
+    });
+    return verdicts;
+  }
+  function renderSim() {
+    var verdicts = collectSim();
+    var names = Object.keys(emails).concat(Object.keys(scores)).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
+    var win = winner ? text(winner.label, 8) : "";
+    var key = JSON.stringify([names, scores, win, selected, verdicts.length, Object.keys(emails).length]);
+    var vars = $("vars");
+    if (vars.dataset.key === key) return;
+    vars.dataset.key = key;
+    var best = win || names.slice().sort(function (a, b) { return (scores[b] ? scores[b].sum / scores[b].n : 0) - (scores[a] ? scores[a].sum / scores[a].n : 0); })[0];
+    if (!selected || names.indexOf(selected) < 0) selected = best || names[0] || null;
+    vars.textContent = "";
+    names.forEach(function (name) {
+      var s = scores[name], b = el("button", "var" + (name === selected ? " sel" : "") + (win === name ? " win" : "")); b.type = "button"; b.dataset.v = name;
+      b.appendChild(el("b", "", "Email " + name));
+      b.appendChild(el("span", "", s ? (s.sum / s.n).toFixed(1) + "/10 · " + s.replies + " of " + s.n + " reply" : "waiting"));
+      vars.appendChild(b);
+    });
+    $("sim-count").textContent = verdicts.length ? verdicts.length + (verdicts.length === 1 ? " verdict" : " verdicts") : "agents playing your buyers";
+    var mail = $("mail"); mail.textContent = "";
+    var em = emails[selected] || (win && win === selected ? winner : null);
+    if (em) {
+      var card = el("div", "mail");
+      card.appendChild(el("div", "subj", text(em.subject, 200) || "Email " + selected));
+      card.appendChild(el("div", "from", text(em.angle, 120) || "Email 1 of the sequence"));
+      card.appendChild(el("pre", "", text(em.body, 4000)));
+      mail.appendChild(card);
+    }
+    var box = $("verdicts"); box.textContent = "";
+    var mine = verdicts.filter(function (v) { return text(v.variant, 8) === selected; });
+    if (!mine.length) box.appendChild(el("div", "empty", names.length ? "No verdicts for this email yet." : "Each email is read cold by agents playing your buyers. Their verdicts land here."));
+    mine.slice(-20).reverse().forEach(function (item) {
+      var card = el("div", "verdict"), who = el("div", "who");
+      who.appendChild(el("b", "", text(item.persona, 90) || "Buyer"));
+      who.appendChild(el("code", "", (Number(item.score) || 0) + "/10"));
+      card.appendChild(who);
+      card.appendChild(el("p", "", text(item.quote, 400)));
+      var tags = el("div", "tags");
+      if (typeof item.open === "boolean") tags.appendChild(tagEl(item.open ? "good" : "bad", item.open ? "Would open" : "Would not open"));
+      if (typeof item.reply === "boolean") tags.appendChild(tagEl(item.reply ? "good" : "bad", item.reply ? "Would reply" : "Would not reply"));
+      card.appendChild(tags); box.appendChild(card);
+    });
+  }
+
+  function renderSheet() {
+    if (!openId) return;
+    var squad = squads.filter(function (s) { return s.id === openId; })[0] || { id: openId, name: openId === "command" ? "Orchestrator" : openId, job: openId === "command" ? "Runs the swarm" : "", status: stopped ? "done" : "working" };
+    var items = feeds[openId] || [], log = $("log"), key = openId + ":" + items.length + ":" + squad.status;
+    if (log.dataset.key === key) return;
+    log.dataset.key = key;
+    var status = /^(working|done|blocked|waiting)$/.test(squad.status) ? squad.status : "waiting";
+    var holder = $("sheet-sprite"); holder.textContent = "";
+    if (openId !== "command") holder.appendChild(sprite(role(squad), status));
+    $("sheet-name").textContent = text(squad.name, 60);
+    $("sheet-job").textContent = text(squad.job, 160);
+    $("sheet-status").textContent = status; $("sheet-status").className = "tag" + (status === "done" ? " good" : status === "working" ? " brand" : "");
+    log.textContent = "";
+    if (!items.length) log.appendChild(el("div", "hash", "nothing posted yet"));
+    items.slice(-200).forEach(function (item, i, all) {
+      if (!item || typeof item !== "object") return;
+      var cls = item.type === "run" ? "run" : item.type === "note" ? "hash" : item.type === "ready" ? "ok" : "say";
+      var row = el("div", cls, lineOf(item));
+      if (i === all.length - 1 && status === "working") row.className += " cursor";
+      log.appendChild(row);
+    });
+    log.scrollTop = log.scrollHeight;
+  }
+  function openSheet(id) { openId = id; $("log").dataset.key = ""; $("scrim").hidden = false; renderSheet(); $("sheet-close").focus(); }
+  function closeSheet() { openId = null; $("scrim").hidden = true; }
+
+  function render(state) {
+    state = state && typeof state === "object" ? state : {};
+    var c = state.counts && typeof state.counts === "object" ? state.counts : {};
+    $("mission").textContent = text(state.mission, 120) || "Waiting for the swarm";
+    document.title = (text(state.mission, 80) || "Cold Email Swarm") + " · Envoy";
+    var done = state.done === true;
+    $("phase").textContent = done ? "Done" : (PHASE[text(state.phase, 20)] || "Standing by");
+    $("t-phase").className = "tag " + (done ? "ok" : "live");
+    if (!startedAt && text(state.started, 40)) { var t = Date.parse(state.started); if (isFinite(t)) startedAt = t; }
+    if (done && !stopped) { var f = Date.parse(text(state.finished, 40)); finishedAt = isFinite(f) ? f : Date.now(); stopped = true; clock(); }
+    else if (!done) { stopped = false; finishedAt = null; }
+    countTo("n-found", num(c.found));
+    countTo("n-ready", num(c.ready));
+    $("ready-count").textContent = num(c.ready) ? fmt(num(c.ready)) + " ready of " + fmt(num(c.found)) + " found" : "verified and personalized";
+    squads = Array.isArray(state.squads) ? state.squads.filter(function (s) { return s && typeof s === "object" && /^[a-z0-9-]{1,40}$/.test(s.id || ""); }) : [];
+    winner = state.winner && typeof state.winner === "object" ? state.winner : null;
+    var next = $("next"); next.textContent = "";
+    var waiting = text(state.next, 240).replace(/^Waiting on you:\s*/i, "");
+    if (waiting) { next.appendChild(el("b", "", "Waiting on you: ")); next.appendChild(document.createTextNode(waiting)); }
+    else next.appendChild(document.createTextNode(done ? "Ready. Go back to your agent to launch." : "Keep this open. The swarm reports here as it works."));
+  }
+  function refresh() { renderAgents(); renderLeads(); renderSim(); renderSheet(); }
+
+  function load(name, done) {
+    var tag = document.createElement("script");
+    tag.src = name + "?t=" + Date.now();
+    tag.onload = function () { tag.remove(); done(); };
+    tag.onerror = function () { tag.remove(); done(); };
+    document.head.appendChild(tag);
+  }
+  function poll() {
+    load("swarm-state.js", function () {
+      render(window.SWARM_STATE);
+      var ids = ["command"].concat(squads.map(function (s) { return s.id; })).filter(function (v, i, a) { return a.indexOf(v) === i; });
+      var left = ids.length;
+      ids.forEach(function (id) {
+        load("feed-" + id + ".js", function () {
+          left -= 1;
+          if (left) return;
+          var all = window.SWARM_FEED && typeof window.SWARM_FEED === "object" ? window.SWARM_FEED : {};
+          feeds = {};
+          Object.keys(all).forEach(function (k) { if (Array.isArray(all[k])) feeds[k] = all[k]; });
+          refresh();
+        });
+      });
+    });
+  }
+  function clock() {
+    var from = startedAt || firstSeen, until = stopped && finishedAt ? finishedAt : Date.now();
+    var s = Math.max(0, Math.floor((until - from) / 1000)), mm = Math.floor(s / 60), ss = s % 60;
+    $("clock").textContent = (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss;
+  }
+  document.addEventListener("click", function (event) {
+    var hit = event.target.closest ? event.target.closest(".agent, .core") : null;
+    if (hit) { openSheet(hit.dataset.id); return; }
+    var v = event.target.closest ? event.target.closest(".var") : null;
+    if (v) { selected = v.dataset.v; $("vars").dataset.key = ""; renderSim(); return; }
+    if (event.target === $("scrim") || event.target === $("sheet-close")) closeSheet();
+  });
+  document.addEventListener("keydown", function (event) { if (event.key === "Escape") closeSheet(); });
+  window.addEventListener("resize", drawWires);
+  var asked = /[?&#]open=([a-z0-9-]{1,40})/.exec(location.search + location.hash);
+  poll();
+  setInterval(poll, 1500);
+  setInterval(clock, 1000);
+  if (asked) setTimeout(function () { openSheet(asked[1]); }, 2500);
+})();
+</script>
+</body>
+</html>
