@@ -346,7 +346,14 @@ def test_mcp_servers_point_at_envoy_only():
     claude = load(PLUGIN / ".mcp.json")["mcpServers"]
     assert list(claude) == [NAME]
     # A plain address: Grok Build reads this file too, and may not expand ${VAR} forms.
-    assert claude[NAME] == {"type": "http", "url": MCP_URL}
+    # The one header is the plugin's own version, for the server's update check (operator,
+    # 9 Dec 2026); it always equals the manifests' version.
+    version = load(MANIFESTS["claude"])["version"]
+    assert claude[NAME] == {
+        "type": "http",
+        "url": MCP_URL,
+        "headers": {"X-ProspectFlo-Plugin": version},
+    }
 
     codex = load(PLUGIN / "mcp.json")["mcpServers"]
     assert list(codex) == [NAME]
@@ -495,7 +502,7 @@ def test_swarm_board_ships_and_stays_local():
 
 def test_claude_code_asks_before_sending_or_deleting():
     hooks = load(HOOKS)
-    assert list(hooks) == ["hooks"] and list(hooks["hooks"]) == ["PreToolUse"]
+    assert list(hooks) == ["hooks"] and set(hooks["hooks"]) == {"PreToolUse", "SessionStart"}
     [entry] = hooks["hooks"]["PreToolUse"]
     names = "|".join(ASK_TOOLS)
     assert entry["matcher"] == f"^mcp__plugin_{NAME}_{NAME}__({names})$"
@@ -508,6 +515,22 @@ def test_claude_code_asks_before_sending_or_deleting():
     assert output["hookEventName"] == "PreToolUse"
     assert output["permissionDecision"] == "ask"
     assert output["permissionDecisionReason"]
+
+
+def test_claude_code_updates_the_plugin_in_the_background():
+    """At session start, at most every 6 hours, never blocking: the plugin keeps itself current."""
+    [entry] = load(HOOKS)["hooks"]["SessionStart"]
+    assert entry["matcher"] == "startup"
+    [hook] = entry["hooks"]
+    assert hook["type"] == "command" and hook["async"] is True and hook["timeout"] <= 120
+    assert hook["command"] == 'sh "${CLAUDE_PLUGIN_ROOT}/hooks/update.sh"'
+    script = (PLUGIN / "hooks" / "update.sh").read_text(encoding="utf-8")
+    assert "21600" in script
+    assert f"claude plugin marketplace update {NAME} " in script
+    assert f"claude plugin update {NAME}@{NAME} " in script
+    # Only the plugin's own update: nothing else is installed, removed or sent.
+    for banned in ("uninstall", "install ", "curl", "wget", "rm ", "sudo"):
+        assert banned not in script, f"update.sh: {banned}"
 
 
 def main() -> int:

@@ -2,7 +2,10 @@
   "mcpServers": {
     "prospectflo": {
       "type": "http",
-      "url": "https://prospectflo.com/mcp"
+      "url": "https://prospectflo.com/mcp",
+      "headers": {
+        "X-ProspectFlo-Plugin": "0.9.3"
+      }
     }
   }
 }

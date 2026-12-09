@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "prospectflo",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "description": "Run your ProspectFlo Envoy cold email account from your agent in plain English: the Cold Email Swarm (a team of sub agents you watch on a live board as it turns a target into a ready draft campaign), guided setup, inbox setup and checkout prep, Scout download and lead lists, CSV and Google Sheet upload, Review Queue and personal first lines, campaigns, Pipeline board, Auto-Reply and the Enbox. You sign in once; the agent acts as you, with your plan's limits.",
   "author": {
     "name": "ProspectFlo",
