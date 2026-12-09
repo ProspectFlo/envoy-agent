@@ -32,7 +32,7 @@ Ask everything up front, in one go, so the user can walk away: which domains, wh
 Offer both ways, and let the user choose:
 
 - **Walk me through it.** You give the records and the clicks; the user adds them.
-- **Do it for me.** You add them yourself in a browser you control, after their yes. Offer this only if you have a browser or computer control tool.
+- **Do it for me.** You add them yourself in the user's own Chrome, after their yes. Offer this only if you have a browser or computer control tool.
 
 In the same question ask: "Forward this domain to your website too, so a lead who types it lands on your real site?" with yes or no, and which website.
 
@@ -48,9 +48,20 @@ You work at the user's DNS host and at their email host's admin page. You do not
 
 **Ask first.** Show the records table, then say exactly this, with the real domain and records, on a question card when you have one, and end your turn:
 
-"I will open the DNS settings for acme-mail.com and your email host's admin page in a browser I control. I will add these records: SPF, DKIM and DMARC. I will not change or remove any record that is already there, except to add one entry to an SPF record you already have. You sign in and pass any 2-step check yourself. Shall I go ahead?"
+"I will open the DNS settings for acme-mail.com and your email host's admin page in your own Chrome on this computer, where you are signed in. I will add these records: SPF, DKIM and DMARC. I will not change or remove any record that is already there, except to add one entry to an SPF record you already have. You sign in and pass any 2-step check yourself. Shall I go ahead?"
 
 Name the mail routing record and the forwarding in that sentence when they are part of the job. Start only after the user's own yes. A yes covers the domains and records you named. Another domain or another record is a new question.
+
+**Work in the user's own Chrome.** Google and Microsoft block sign-in in a browser an agent starts for itself, so never sign in to an email provider or a DNS host there. Work in the Chrome the user already uses on this computer, where they are signed in:
+
+1. If you have a tool that controls the user's own Chrome (a Chrome extension connection), use it.
+2. Otherwise open the page in their Chrome with this computer's command, then work in that window with your computer control. Put in only a provider, DNS host or Envoy page the guide or the tool gives:
+   - Mac: `open -na "Google Chrome" --args --new-window "PAGE"`
+   - Windows (PowerShell): `Start-Process chrome -ArgumentList '--new-window','"PAGE"'`
+   - Linux: `google-chrome --new-window "PAGE"`
+3. If Chrome is not installed, the command fails: ask which browser the user signs in with and open the page in that one (Mac: `open -a "BROWSER" "PAGE"`; Windows: `Start-Process "PAGE"` opens their default browser).
+4. Never add any other option to these commands. Never turn on remote control of the user's browser, start it with another profile, or read, copy or move its profile, cookies or saved passwords.
+5. With no Chrome connection and no computer control, open the page with the command so it is ready, and walk the user through the steps there.
 
 **Then do it, one domain at a time:**
 
@@ -69,7 +80,7 @@ Name the mail routing record and the forwarding in that sentence when they are p
 
 **Hand these to the user, every time:**
 
-- **Signing in.** Never type, ask for or guess a password. When a page asks for one, stop and ask the user to sign in in that browser, then go on.
+- **Signing in.** Never type, ask for or guess a password. When a page asks for one, stop and ask the user to sign in in that Chrome window, then go on.
 - **A 2-step check, a "verify it's you" page or a robot check.** Stop and ask the user to pass it. Never try to get around one.
 - **Anything that costs money.** Never buy, upgrade or renew anything at the DNS host or the email host.
 

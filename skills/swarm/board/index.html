@@ -10,245 +10,351 @@
 :root {
   color-scheme: dark;
   --page: #08080a;
-  --canvas: #1c1c1e;
-  --tile: #232326;
+  --win: #0f0f12;
+  --well: #08080a;
   --ink: #f5f5f7;
-  --text: #ececef;
+  --text: #d9d9de;
   --muted: #a1a1a6;
-  --line: rgba(255, 255, 255, .1);
-  --tag: rgba(255, 255, 255, .08);
+  --dim: #6e6e73;
+  --fr: rgba(255, 255, 255, .16);
+  --rule: rgba(255, 255, 255, .07);
   --purple: #8067f2;
   --purple-2: #9a82ff;
-  --purple-soft: rgba(128, 103, 242, .2);
+  --purple-3: #c4b8ff;
+  --purple-soft: rgba(128, 103, 242, .16);
   --green: #30d158;
-  --green-soft: rgba(48, 209, 88, .14);
+  --green-soft: rgba(48, 209, 88, .12);
   --red: #ff696f;
-  --red-soft: rgba(255, 105, 111, .14);
+  --red-soft: rgba(255, 105, 111, .12);
   --amber: #e0a030;
-  --row-shadow: 0 10px 26px rgba(0, 0, 0, .22), 0 2px 7px rgba(0, 0, 0, .15), inset 0 1px 0 rgba(255, 255, 255, .04);
-  --pop-shadow: 0 40px 100px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .06);
-  --pop-surface: #1c1c1e;
-  --scrim: rgba(0, 0, 0, .5);
-  --term: #08080a;
-  --term-text: #f5f5f7;
-  --term-muted: #a1a1a6;
   --px: #f5f5f7;
   --px-screen: #2c2c2e;
   --px-key: #48484a;
-  --px-edge: rgba(255, 255, 255, .16);
   --grid-dot: rgba(255, 255, 255, .07);
   --ease: cubic-bezier(.2, .8, .2, 1);
   --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-}
-/* Envoy's dark theme is the board's look. Envoy's light theme applies only when asked for. */
-:root[data-theme="light"] {
-  color-scheme: light;
-  --page: #f0f1f3;
-  --canvas: #f7f7f8;
-  --tile: #f7f7f8;
-  --ink: #1c1b22;
-  --text: #28252d;
-  --muted: #74727c;
-  --line: rgba(60, 56, 69, .13);
-  --tag: rgba(60, 56, 69, .07);
-  --purple: #6b52e8;
-  --purple-2: #8a6cff;
-  --purple-soft: rgba(107, 82, 232, .1);
-  --green: #149358;
-  --green-soft: rgba(20, 147, 88, .12);
-  --red: #e5484d;
-  --red-soft: rgba(229, 72, 77, .1);
-  --amber: #a86b00;
-  --row-shadow: 0 9px 24px rgba(34, 31, 44, .065), 0 1px 4px rgba(34, 31, 44, .035), inset 0 1px 0 rgba(255, 255, 255, .94);
-  --pop-shadow: 0 30px 90px rgba(22, 18, 34, .28), 0 4px 16px rgba(22, 18, 34, .1);
-  --pop-surface: #ececef;
-  --scrim: rgba(24, 24, 28, .34);
-  --term: #1c1b22;
-  --px: #1c1b22;
-  --px-screen: #ffffff;
-  --px-key: #c9c8cf;
-  --px-edge: #1c1b22;
-  --grid-dot: rgba(60, 56, 69, .1);
+  --bar: 34px;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; }
-body { min-height: 100vh; background: var(--page); color: var(--text); font-family: var(--sans); font-size: 13px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
-button { font: inherit; color: inherit; }
-.wrap { max-width: 1240px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
-
-header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 10px; flex: none; }
-.brand-mark { width: 34px; height: 34px; flex: none; display: block; border-radius: 9px; }
-.brand-wordmark { display: block; font-size: 15px; line-height: 1.05; letter-spacing: -.025em; font-weight: 600; color: var(--ink); }
-.brand-wordmark .envoy-suffix { color: var(--purple); font-weight: 400; }
-.mission { min-width: 0; padding-left: 16px; border-left: 1px solid var(--line); }
-.mission small { display: block; color: var(--muted); font-size: 11px; }
-.mission h1 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.stats { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
-.tag { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--tag); color: var(--muted); font-size: 11px; white-space: nowrap; }
-.tag b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
-.tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
-.tag.live i { background: var(--purple); animation: blink 1.2s steps(2, start) infinite; }
-.tag.ok i { background: var(--green); }
-.tag.good { background: var(--green-soft); color: var(--green); }
-.tag.bad { background: var(--red-soft); color: var(--red); }
-.tag.brand { background: var(--purple-soft); color: var(--purple); }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { background: var(--page); color: var(--text); font-family: var(--mono); font-size: 12px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: inherit; cursor: pointer; }
+.scroll { overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .16) transparent; }
 @keyframes blink { to { visibility: hidden; } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-.card { background: var(--canvas); border-radius: 24px; box-shadow: var(--row-shadow); padding: 24px; min-width: 0; }
-.card > h2 { margin: 0 0 16px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
-.card > h2 span { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 11px; }
+/* The status line along the top, in the style of a terminal multiplexer. */
+.bar { position: fixed; top: 0; left: 0; right: 0; height: var(--bar); z-index: 30; display: flex; align-items: stretch; background: #0c0c0f; border-bottom: 1px solid var(--fr); font-size: 11.5px; white-space: nowrap; overflow: hidden; }
+.bar > span { display: flex; align-items: center; gap: 6px; padding: 0 12px; border-right: 1px solid var(--fr); color: var(--muted); flex: none; }
+.bar b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.bar .id { background: var(--purple); color: #fff; font-weight: 500; border-right: 0; }
+.bar .mission { display: block; line-height: var(--bar); flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+.bar .dot { width: 7px; height: 7px; background: var(--purple-2); }
+.bar .live .dot { animation: blink 1.2s steps(2, start) infinite; }
+.bar .ok .dot { background: var(--green); }
+.bar .next { display: block; line-height: var(--bar); flex: 0 1 auto; min-width: 0; margin-left: auto; overflow: hidden; text-overflow: ellipsis; border-right: 0; border-left: 1px solid var(--fr); }
+.bar .next.wait { color: var(--ink); background: var(--purple-soft); }
+.bar .next.wait b { color: var(--purple-3); }
 
-/* The swarm: pixel art agents at their terminals, wired to the orchestrator. */
-.stage { position: relative; background-color: var(--canvas); background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px); background-size: 16px 16px; }
-.stage > h2 { position: relative; z-index: 2; }
-#wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-#wires path { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 2 4; shape-rendering: crispEdges; }
-#wires path.on { stroke: var(--purple); opacity: .55; }
-.packet { position: absolute; left: 0; top: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--purple); z-index: 1; offset-rotate: 0deg; animation: travel 1.8s linear infinite; }
+/* The board: one canvas you can drag, with every window on it. */
+.vp { position: fixed; top: var(--bar); left: 0; right: 0; bottom: 0; overflow: hidden; cursor: grab; touch-action: none; background-color: var(--page); background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.2px); background-size: 20px 20px; }
+.vp.panning { cursor: grabbing; }
+.world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.world.glide { transition: transform .5s var(--ease); }
+#wires { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+#wires path { fill: none; stroke: var(--fr); stroke-width: 1.5; stroke-dasharray: 2 6; }
+#wires path.on { stroke: var(--purple); stroke-dasharray: 6 6; opacity: .85; animation: flow 1s linear infinite; }
+#wires path.done { stroke: rgba(48, 209, 88, .32); }
+@keyframes flow { to { stroke-dashoffset: -12; } }
+.packet { position: absolute; left: 0; top: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--purple-3); offset-rotate: 0deg; pointer-events: none; animation: travel 1.8s linear infinite; }
 @keyframes travel { from { offset-distance: 0%; opacity: 1; } 90% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
-.core-row { position: relative; z-index: 2; display: flex; justify-content: center; margin-bottom: 32px; }
-.core { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; width: min(520px, 100%); padding: 16px; border: 0; border-radius: 4px; background: var(--term); color: var(--term-text); box-shadow: 0 0 0 2px var(--px-edge), 6px 6px 0 0 var(--line); cursor: pointer; text-align: left; transition: transform .18s var(--ease); }
-.core .icon { width: 48px; height: 48px; flex: none; display: block; border-radius: 12px; }
-.core strong { display: block; font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--term-text); }
-.core code { display: block; font-family: var(--mono); font-size: 11px; color: var(--term-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.core code::before { content: "> "; color: var(--purple-2); }
-.agents { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 32px 16px; padding-left: 8px; }
-.agent { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px 8px; border: 0; border-radius: 16px; background: var(--tile); box-shadow: var(--row-shadow); cursor: pointer; text-align: center; min-width: 0; transition: transform .18s var(--ease); }
-.agent:hover, .agent:focus-visible, .core:hover, .core:focus-visible { transform: translateY(-2px); outline: 0; }
-.agent:focus-visible, .var:focus-visible, .x:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(107, 82, 232, .32); }
-.sprite { width: 64px; height: 64px; image-rendering: pixelated; shape-rendering: crispEdges; flex: none; }
-.agent.working .sprite .glyph { animation: blink 1s steps(2, start) infinite; }
-.agent.working .sprite { animation: bob .8s steps(2, start) infinite; }
-@keyframes bob { to { transform: translateY(-2px); } }
-.agent.waiting .sprite { opacity: .45; }
-.agent strong { font-size: 12px; font-weight: 600; color: var(--ink); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.agent small { color: var(--muted); font-size: 11px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.term-line { width: 100%; padding: 4px 8px; border-radius: 4px; background: var(--term); color: var(--term-text); font-family: var(--mono); font-size: 10px; line-height: 16px; height: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+
+/* A window is a terminal frame: the title sits in the top rule. */
+.win, .agent { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; --fr: rgba(255, 255, 255, .16); }
+.win-head { position: relative; flex: none; display: flex; align-items: center; height: 24px; color: var(--muted); font-size: 11px; cursor: grab; user-select: none; background: linear-gradient(transparent 50%, var(--win) 50%); }
+.win-head::before, .win-head::after { content: ""; position: absolute; top: 50%; bottom: 0; width: 1px; background: var(--fr); }
+.win-head::before { left: 0; }
+.win-head::after { right: 0; }
+.ln { flex: none; width: 10px; height: 1px; background: var(--fr); }
+.ln.fill { flex: 1; width: auto; }
+.win-title { padding: 0 6px; color: var(--ink); font-weight: 500; white-space: nowrap; }
+.win-meta { padding: 0 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.win-body { position: relative; flex: 1; min-height: 0; background: var(--win); border: 1px solid var(--fr); border-top: 0; box-shadow: 0 22px 60px rgba(0, 0, 0, .45); }
+.lift { --fr: rgba(154, 130, 255, .8) !important; }
+.lift .win-head { cursor: grabbing; }
+.empty { color: var(--dim); padding: 14px 12px; }
+.empty::before { content: "> "; color: var(--purple-2); }
+.tg { display: inline-block; font-size: 10px; line-height: 16px; padding: 0 5px; border: 1px solid currentColor; color: var(--muted); white-space: nowrap; }
+.tg.good { color: var(--green); }
+.tg.bad { color: var(--red); }
+.tg.brand { color: var(--purple-2); }
+.tg.warn { color: var(--amber); }
+
+/* The orchestrator, with the Envoy ring drawn in characters. */
+.core-win { width: 360px; }
+.core-win .win-body { padding: 4px 12px 12px; display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.core-body { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
+#logo { display: block; }
+.core-line { display: block; width: 100%; padding: 4px 8px; background: var(--well); border: 1px solid var(--fr); color: var(--text); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.core-line::before { content: "> "; color: var(--purple-2); }
+.core-win.working { --fr: rgba(128, 103, 242, .7); }
+.core-win.working .core-line::after { content: "\2588"; margin-left: 2px; color: var(--purple-2); animation: blink 1s steps(2, start) infinite; }
+.core-stats { display: flex; gap: 14px; color: var(--muted); font-size: 11px; }
+.core-stats b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.core-note { margin: 0; color: var(--dim); font-size: 10.5px; line-height: 1.45; }
+
+/* Agents: a pixel art terminal in a small frame, wired to the orchestrator. */
+.agent { width: 188px; text-align: left; }
+.agent .win-head { height: 20px; font-size: 10.5px; }
+.agent .win-body { display: flex; flex-direction: column; gap: 6px; padding: 8px; box-shadow: 0 14px 34px rgba(0, 0, 0, .4); }
+.agent-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.art { flex: none; display: block; line-height: 0; }
+.sprite { width: 36px; height: 36px; image-rendering: pixelated; shape-rendering: crispEdges; flex: none; }
+.agent-name { display: flex; flex-direction: column; min-width: 0; }
+.agent strong { font-size: 11.5px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.agent small { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.term-line { display: block; padding: 2px 6px; background: var(--well); border-left: 2px solid var(--fr); color: var(--text); font-size: 10px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .term-line::before { content: "> "; color: var(--purple-2); }
-.agent.working .term-line::after, .core.working code::after { content: "\2588"; margin-left: 2px; color: var(--purple-2); animation: blink 1s steps(2, start) infinite; }
-.agent.done .term-line::before { content: "\2713  "; color: #4cd08a; }
-.agent.blocked .term-line::before { content: "!  "; color: #e0a030; }
-.empty { color: var(--muted); padding: 8px 0; }
+.st { display: flex; align-items: center; gap: 5px; padding: 0 6px; color: var(--dim); }
+.st i { width: 6px; height: 6px; background: currentColor; }
+.agent.working { --fr: rgba(128, 103, 242, .75); }
+.agent.working .st { color: var(--purple-2); }
+.agent.working .st i { animation: blink 1s steps(2, start) infinite; }
+.agent.done { --fr: rgba(48, 209, 88, .42); }
+.agent.done .st { color: var(--green); }
+.agent.blocked { --fr: rgba(224, 160, 48, .65); }
+.agent.blocked .st { color: var(--amber); }
+.agent.waiting .sprite { opacity: .45; }
+.agent.working .sprite { animation: bob .8s steps(2, start) infinite; }
+.agent.working .sprite .glyph { animation: blink 1s steps(2, start) infinite; }
+@keyframes bob { to { transform: translateY(-2px); } }
+.agent.working .term-line::after { content: "\2588"; margin-left: 2px; color: var(--purple-2); animation: blink 1s steps(2, start) infinite; }
+.agent.done .term-line::before { content: "\2713  "; color: var(--green); }
+.agent.blocked .term-line::before { content: "!  "; color: var(--amber); }
+.agent:focus-visible .win-body, .core-body:focus-visible .core-line { outline: 1px solid var(--purple-2); }
+.agent:focus-visible, .core-body:focus-visible { outline: 0; }
 
-.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-.rows { display: flex; flex-direction: column; gap: 8px; max-height: 560px; overflow-y: auto; scrollbar-width: thin; padding: 2px; }
-.lead { padding: 12px 16px; border-radius: 16px; background: var(--tile); box-shadow: var(--row-shadow); animation: rise .5s var(--ease) both; }
-.lead .top { display: flex; align-items: baseline; gap: 8px; }
-.lead strong { font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lead .top small { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lead p { margin: 4px 0 8px; color: var(--text); }
-.lead .tags { display: flex; gap: 6px; flex-wrap: wrap; }
-@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
-.vars { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-.var { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 112px; padding: 8px 16px; border: 0; border-radius: 16px; background: var(--tile); box-shadow: var(--row-shadow); cursor: pointer; text-align: left; }
-.var.sel { background: var(--purple-soft); }
-.var b { font-size: 12px; font-weight: 600; color: var(--ink); }
-.var span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.var.win b::after { content: " winner"; color: var(--green); font-weight: 500; }
-.mail { padding: 16px; border-radius: 16px; background: var(--tile); box-shadow: var(--row-shadow); margin-bottom: 16px; }
-.mail .subj { font-size: 14px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
-.mail .from { color: var(--muted); font-size: 11px; margin: 2px 0 12px; }
-.mail pre { margin: 0; font-family: var(--sans); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); max-height: 280px; overflow-y: auto; }
-.verdict { padding: 12px 16px; border-radius: 16px; background: var(--tile); box-shadow: var(--row-shadow); animation: rise .5s var(--ease) both; }
+/* War room, email simulator and ready leads: windows on the board. */
+#war-win { width: 400px; }
+#war-win .win-body { height: 268px; display: flex; flex-direction: column; }
+#sim-win { width: 400px; }
+#sim-win .win-body { height: 468px; display: flex; flex-direction: column; }
+#leads-win { width: 410px; }
+#leads-win .win-body { height: 762px; }
+#war-win .win-body, #sim-win .win-body, #leads-win .win-body { flex: none; }
+.peek { flex: 1; min-height: 0; padding: 4px 0; overflow: hidden; }
+.peek-row { display: flex; gap: 10px; align-items: flex-start; width: 100%; padding: 8px 12px; border-bottom: 1px dashed var(--rule); }
+.peek-row:hover { background: rgba(255, 255, 255, .03); }
+.peek-row .sprite { width: 24px; height: 24px; }
+.peek-row b { display: block; color: var(--ink); font-weight: 500; font-size: 11px; }
+.peek-row .t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted); font-size: 11px; }
+.war-open { flex: none; display: flex; justify-content: space-between; width: 100%; padding: 7px 12px; border-top: 1px solid var(--fr); color: var(--purple-3); }
+.war-open:hover { background: var(--purple-soft); }
+.lead { padding: 10px 12px; border-bottom: 1px dashed var(--rule); animation: rise .5s var(--ease) both; }
+.lead-top { display: flex; align-items: baseline; gap: 8px; }
+.lead-top .mark { color: var(--green); flex: none; width: 10px; }
+.lead-top .mark.no { color: var(--amber); }
+.lead-top b { flex: 1; min-width: 0; color: var(--ink); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.grade { color: var(--purple-3); font-variant-numeric: tabular-nums; flex: none; }
+.lead-sub { padding-left: 18px; color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lead-line { margin: 4px 0 6px 18px; padding-left: 8px; border-left: 2px solid var(--purple-soft); color: var(--text); font-size: 11.5px; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; padding-left: 18px; }
+.vars { flex: none; display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 12px 0; }
+.var { padding: 3px 8px; border: 1px solid var(--fr); color: var(--muted); font-size: 11px; }
+.var b { color: var(--ink); font-weight: 500; }
+.var.sel { border-color: var(--purple-2); background: var(--purple-soft); }
+.var.best b::after { content: " \2605"; color: var(--green); }
+.mail { flex: none; margin: 10px 12px 4px; padding: 8px 10px; border: 1px solid var(--fr); background: var(--well); }
+.mail .subj { color: var(--ink); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mail .subj::before { content: "subject: "; color: var(--dim); font-weight: 400; }
+.mail .from { margin-bottom: 6px; color: var(--dim); font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mail pre { margin: 0; max-height: 120px; overflow-y: auto; font-family: var(--mono); font-size: 11px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); scrollbar-width: thin; }
+#verdicts { flex: 1; min-height: 0; }
+.verdict { padding: 8px 12px; border-bottom: 1px dashed var(--rule); animation: rise .5s var(--ease) both; }
 .verdict .who { display: flex; gap: 8px; align-items: baseline; }
-.verdict .who b { font-weight: 600; color: var(--ink); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.verdict .who code { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
-.verdict p { margin: 4px 0 8px; }
-.verdict .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.verdict .who b { flex: 1; min-width: 0; color: var(--ink); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meter { flex: none; color: var(--purple-2); font-family: var(--mono); font-size: 10px; letter-spacing: -.5px; white-space: nowrap; }
+.meter span { color: var(--dim); }
+.verdict p { margin: 2px 0 6px; color: var(--text); }
+.verdict .tags, .msg .tags { padding-left: 0; }
+.win-note { flex: none; padding: 6px 12px; border-top: 1px solid var(--fr); color: var(--dim); font-size: 10.5px; }
 
-.next { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; padding: 0 8px; flex-wrap: wrap; }
-.next b { color: var(--ink); font-weight: 600; }
-.next small { margin-left: auto; }
+/* Zoom controls. */
+.hud { position: fixed; right: 14px; bottom: 14px; z-index: 20; display: flex; background: #0c0c0f; border: 1px solid var(--fr); font-size: 11px; color: var(--muted); }
+.hud > * { padding: 5px 10px; border-right: 1px solid var(--fr); }
+.hud > :last-child { border-right: 0; }
+.hud button:hover { color: var(--ink); background: rgba(255, 255, 255, .05); }
+.hud span { min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; }
 
-/* An agent's conversation, as a terminal in Envoy's pop sheet. */
-.scrim { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: var(--scrim); }
+/* Pop up windows: an agent's terminal, and the war room inbox. */
+.scrim { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: rgba(0, 0, 0, .62); }
 .scrim[hidden] { display: none; }
-.sheet { width: min(720px, 100%); max-height: min(720px, calc(100vh - 48px)); display: grid; grid-template-rows: auto minmax(0, 1fr); border-radius: 28px; background: var(--pop-surface); box-shadow: var(--pop-shadow); overflow: hidden; }
-.sheet-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 16px; align-items: center; padding: 24px 24px 16px; }
-.sheet-head strong { display: block; font-size: 16px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
-.sheet-head small { display: block; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--tag); color: var(--muted); cursor: pointer; font-size: 16px; line-height: 1; }
-.log { margin: 0 24px 24px; padding: 16px; border-radius: 8px; background: var(--term); color: var(--term-text); font-family: var(--mono); font-size: 12px; line-height: 1.6; overflow-y: auto; min-height: 240px; }
-.log div { white-space: pre-wrap; overflow-wrap: anywhere; padding: 2px 0; }
-.log .run { color: var(--term-muted); }
+.frame { display: flex; flex-direction: column; width: min(760px, 100%); max-height: calc(100vh - 48px); --fr: rgba(154, 130, 255, .55); }
+.frame .win-head { height: 28px; cursor: default; }
+.frame .win-body { box-shadow: 0 40px 100px rgba(0, 0, 0, .6); }
+.x { padding: 0 6px; color: var(--muted); }
+.x:hover { color: var(--ink); }
+.sheet .win-body { display: flex; flex-direction: column; min-height: 0; }
+.sheet-top { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px dashed var(--fr); }
+.sheet-top .sprite { width: 44px; height: 44px; }
+.sheet-who { flex: 1; min-width: 0; }
+.sheet-who strong { display: block; color: var(--ink); font-weight: 500; font-size: 13px; }
+.sheet-who small { display: block; color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.log { flex: 1; min-height: 260px; max-height: 560px; padding: 12px 16px; background: var(--well); font-size: 12px; line-height: 1.6; }
+.log div { padding: 2px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.log .run { color: var(--muted); }
 .log .run::before { content: "$ "; color: var(--purple-2); }
 .log .say::before { content: "> "; color: var(--purple-2); }
-.log .ok { color: #4cd08a; }
-.log .hash { color: var(--term-muted); }
+.log .ok { color: var(--green); }
+.log .hash { color: var(--muted); }
 .log .hash::before { content: "# "; }
 .log .cursor::after { content: "\2588"; margin-left: 4px; color: var(--purple-2); animation: blink 1s steps(2, start) infinite; }
+.inbox { width: min(1180px, 100%); height: min(780px, calc(100vh - 48px)); }
+.inbox .win-body { display: grid; grid-template-columns: 340px minmax(0, 1fr); min-height: 0; }
+.threads { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--fr); }
+.threads-head { display: flex; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--fr); color: var(--muted); }
+.threads-head b { color: var(--ink); font-weight: 500; }
+#threads { flex: 1; min-height: 0; }
+.thread { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; width: 100%; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+.thread:hover { background: rgba(255, 255, 255, .03); }
+.thread.sel { background: var(--purple-soft); box-shadow: inset 2px 0 0 var(--purple-2); }
+.thread.unread::after { content: ""; position: absolute; right: 14px; top: 17px; width: 7px; height: 7px; background: var(--purple-2); }
+.thread .sprite { width: 28px; height: 28px; }
+.t-top { display: flex; gap: 8px; padding-right: 14px; }
+.t-top b { flex: 1; min-width: 0; color: var(--ink); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-n { color: var(--dim); flex: none; }
+.t-from { display: block; color: var(--text); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-snip { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted); font-size: 11px; }
+.t-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.reader { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.reader-head { flex: none; padding: 14px 20px; border-bottom: 1px solid var(--fr); }
+.reader-head h3 { margin: 0; color: var(--ink); font-size: 14px; font-weight: 500; }
+.people { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.msgs { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px 20px; }
+.msg { flex: none; border: 1px solid rgba(255, 255, 255, .1); background: #121216; animation: rise .4s var(--ease) both; }
+.msg-head { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px dashed var(--rule); }
+.msg-head .sprite { width: 26px; height: 26px; }
+.msg-head b { color: var(--ink); font-weight: 500; white-space: nowrap; }
+.msg-head .to { min-width: 0; color: var(--dim); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.msg-head .n { margin-left: auto; flex: none; color: var(--dim); font-size: 10.5px; }
+.msg-body { padding: 10px 12px; font-family: var(--sans); font-size: 13px; line-height: 1.55; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.verdict-msg .msg-body { padding-bottom: 6px; }
+.msg .tags { padding: 0 12px 10px; }
+.draft { margin: 0 12px 12px; border: 1px solid var(--fr); background: var(--well); }
+.msg.email .draft { margin-top: 10px; }
+.draft-top { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px dashed var(--fr); color: var(--muted); font-size: 11px; }
+.draft-top .changed { margin-left: auto; color: var(--purple-3); }
+.draft .subj { padding: 8px 10px 0; color: var(--ink); font-family: var(--sans); font-size: 13px; font-weight: 600; }
+.draft pre { margin: 0; padding: 6px 10px 10px; font-family: var(--sans); font-size: 13px; line-height: 1.55; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.del { color: var(--red); background: var(--red-soft); text-decoration: line-through; }
+.ins { color: var(--green); background: var(--green-soft); }
+.sys { flex: none; padding: 0 2px; color: var(--dim); font-size: 11px; }
+.sys::before { content: "$ "; color: var(--purple-2); }
+.typing { flex: none; min-height: 34px; padding: 8px 20px 12px; color: var(--muted); font-size: 11px; }
+.typing:not(:empty)::after { content: ""; animation: dots 1.2s steps(1) infinite; }
+@keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+
+/* The start up wave. */
+.boot { position: fixed; inset: 0; z-index: 100; background: var(--page); cursor: pointer; transition: opacity .5s ease; }
+.boot.out { opacity: 0; pointer-events: none; }
+.boot[hidden] { display: none; }
+.boot canvas { display: block; }
+.bar, .vp, .hud { transition: opacity .6s ease; }
+body.booting .bar, body.booting .vp, body.booting .hud { opacity: 0; }
 
 @media (max-width: 860px) {
-  .two { grid-template-columns: 1fr; }
-  .stats { margin-left: 0; }
-  .wrap { padding: 16px; }
-  .agents { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 24px 8px; }
+  .bar .hide-narrow { display: none; }
+  .inbox .win-body { grid-template-columns: 1fr; grid-template-rows: 220px minmax(0, 1fr); }
+  .threads { border-right: 0; border-bottom: 1px solid var(--fr); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
-<body>
-<div class="wrap">
-  <header>
-    <div class="brand"><img class="brand-mark" width="34" height="34" alt="" src="data:image/webp;base64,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"><span class="brand-wordmark">ProspectFlo<span class="envoy-suffix">:Envoy</span></span></div>
-    <div class="mission"><small>Cold Email Swarm</small><h1 id="mission">Waiting for the swarm</h1></div>
-    <div class="stats">
-      <span class="tag live" id="t-phase"><i></i><span id="phase">Standing by</span></span>
-      <span class="tag"><b id="n-found">0</b> found</span>
-      <span class="tag"><b id="n-ready">0</b> ready</span>
-      <span class="tag"><b id="clock">00:00</b></span>
-      <span class="tag">Envoy AI used <b>0</b></span>
-    </div>
-  </header>
+<body class="booting">
+<div class="bar" id="bar">
+  <span class="id">cold email swarm</span>
+  <span class="mission" id="mission">Waiting for the swarm</span>
+  <span class="live" id="t-phase"><i class="dot"></i><span id="phase">Standing by</span></span>
+  <span><b id="n-found">0</b> found</span>
+  <span><b id="n-ready">0</b> ready</span>
+  <span class="hide-narrow"><b id="clock">00:00</b></span>
+  <span class="hide-narrow">Envoy AI used <b>0</b></span>
+  <span class="next" id="next">Keep this open. The swarm reports here as it works.</span>
+</div>
 
-  <section class="card stage" id="stage">
+<div class="vp" id="vp">
+  <div class="world" id="world">
     <svg id="wires" aria-hidden="true"></svg>
-    <h2>The swarm <span id="agent-count">0 agents</span></h2>
-    <div class="core-row">
-      <button class="core" id="core" type="button" data-id="command">
-        <img class="icon" id="core-icon" width="48" height="48" alt="">
-        <span><strong>orchestrator</strong><code id="core-line">waiting for the mission</code></span>
-      </button>
-    </div>
-    <div class="agents" id="agents"><div class="empty">Agents appear here as they launch. Click one to read its conversation.</div></div>
-  </section>
-
-  <div class="two">
-    <section class="card">
-      <h2>Ready leads <span id="ready-count">verified and personalized</span></h2>
-      <div class="rows" id="leads"><div class="empty">Leads land here once their email is verified and their first line is written.</div></div>
+    <div id="packets"></div>
+    <section class="win core-win" id="core-win" data-win="core">
+      <header class="win-head"><span class="ln"></span><span class="win-title">orchestrator</span><span class="ln fill"></span><span class="win-meta" id="core-meta">standing by</span><span class="ln"></span></header>
+      <div class="win-body">
+        <button class="core-body" id="core" type="button" data-id="command" title="Read the orchestrator's conversation. Drag to move it.">
+          <canvas id="logo" aria-hidden="true"></canvas>
+          <span class="core-line" id="core-line">waiting for the mission</span>
+        </button>
+        <div class="core-stats"><span><b id="c-agents">0</b> agents</span><span><b id="c-working">0</b> working</span><span><b id="c-done">0</b> done</span></div>
+        <p class="core-note">Your own AI agents do this work. Nothing is emailed until you say start.</p>
+      </div>
     </section>
-    <section class="card">
-      <h2>Email simulator <span id="sim-count">agents playing your buyers</span></h2>
-      <div class="vars" id="vars"></div>
-      <div id="mail"></div>
-      <div class="rows" id="verdicts"><div class="empty">Each email is read cold by agents playing your buyers. Their verdicts land here.</div></div>
+    <div id="agents"></div>
+    <section class="win" id="war-win" data-win="war">
+      <header class="win-head"><span class="ln"></span><span class="win-title">war room</span><span class="ln fill"></span><span class="win-meta" id="war-meta">quiet</span><span class="ln"></span></header>
+      <div class="win-body">
+        <div class="peek" id="peek"><div class="empty">Strategists argue the pitch here once the war room opens.</div></div>
+        <button class="war-open" id="war-open" type="button"><span>open the war room</span><span>&#8599;</span></button>
+      </div>
+    </section>
+    <section class="win" id="sim-win" data-win="sim">
+      <header class="win-head"><span class="ln"></span><span class="win-title">email simulator</span><span class="ln fill"></span><span class="win-meta" id="sim-count">agents playing your buyers</span><span class="ln"></span></header>
+      <div class="win-body">
+        <div class="vars" id="vars"></div>
+        <div id="mail"></div>
+        <div class="scroll" id="verdicts"><div class="empty">Each email is read cold by agents playing your buyers. Their verdicts land here.</div></div>
+        <div class="win-note">Buyer grades are a simulation by AI agents, not real replies.</div>
+      </div>
+    </section>
+    <section class="win" id="leads-win" data-win="leads">
+      <header class="win-head"><span class="ln"></span><span class="win-title">ready leads</span><span class="ln fill"></span><span class="win-meta" id="ready-count">verified and personalized</span><span class="ln"></span></header>
+      <div class="win-body scroll" id="leads"><div class="empty">Leads land here once their email is verified and their first line is written.</div></div>
     </section>
   </div>
+</div>
 
-  <div class="next"><span id="next">Keep this open. The swarm reports here as it works.</span><small>Your own AI agents do this work. Nothing is emailed until you say start. Buyer grades are a simulation.</small></div>
+<div class="hud" id="hud">
+  <button type="button" data-zoom="-1" aria-label="Zoom out">-</button>
+  <span id="zoom">100%</span>
+  <button type="button" data-zoom="1" aria-label="Zoom in">+</button>
+  <button type="button" id="fit">fit</button>
+  <button type="button" id="reset">reset layout</button>
 </div>
 
 <div class="scrim" id="scrim" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-name">
-    <div class="sheet-head">
-      <span id="sheet-sprite"></span>
-      <span><strong id="sheet-name"></strong><small id="sheet-job"></small></span>
-      <span class="tag" id="sheet-status"></span>
-      <button class="x" id="sheet-close" type="button" aria-label="Close">&times;</button>
+  <div class="frame sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-name">
+    <header class="win-head"><span class="ln"></span><span class="win-title" id="sheet-id">agent</span><span class="ln fill"></span><button class="x" id="sheet-close" type="button" aria-label="Close">[ esc ]</button><span class="ln"></span></header>
+    <div class="win-body">
+      <div class="sheet-top"><span id="sheet-sprite"></span><span class="sheet-who"><strong id="sheet-name"></strong><small id="sheet-job"></small></span><span class="tg" id="sheet-status"></span></div>
+      <div class="log scroll" id="log"></div>
     </div>
-    <div class="log" id="log"></div>
   </div>
 </div>
+
+<div class="scrim" id="war" hidden>
+  <div class="frame inbox" role="dialog" aria-modal="true" aria-labelledby="war-title">
+    <header class="win-head"><span class="ln"></span><span class="win-title" id="war-title">war room</span><span class="ln fill"></span><span class="win-meta" id="war-sub"></span><span class="ln"></span><button class="x" id="war-close" type="button" aria-label="Close">[ esc ]</button><span class="ln"></span></header>
+    <div class="win-body">
+      <aside class="threads"><div class="threads-head"><b>inbox</b><span id="war-count">0 threads</span></div><div class="scroll" id="threads"></div></aside>
+      <section class="reader"><div class="reader-head" id="reader-head"></div><div class="msgs scroll" id="msgs"></div><div class="typing" id="typing"></div></section>
+    </div>
+  </div>
+</div>
+
+<div class="boot" id="boot" title="Click to skip"><canvas id="boot-canvas" aria-hidden="true"></canvas></div>
 
 <script>
 (function () {
   "use strict";
-  // The orchestrator wears the same Envoy logo as the header.
-  document.getElementById("core-icon").src = document.querySelector(".brand-mark").src;
   var PHASE = { hunt: "Hunting leads", verify: "Verifying emails", grade: "Grading fit", debate: "Arguing the pitch", simulate: "Simulating inboxes", write: "Writing first lines", inboxes: "Connecting inboxes", ready: "Ready to launch" };
   // A 16 by 16 pixel terminal whose 8 by 6 screen shows the glyph of the agent's job.
   var BODY = [
@@ -269,8 +375,10 @@ header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
   };
   var $ = function (id) { return document.getElementById(id); };
   var NS = "http://www.w3.org/2000/svg";
+  var MONO = "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var feeds = {}, squads = [], shownLead = {}, emails = {}, scores = {}, selected = null, winner = null, openId = null;
-  var startedAt = null, firstSeen = Date.now(), stopped = false, finishedAt = null, counters = {}, timers = {};
+  var startedAt = null, firstSeen = Date.now(), stopped = false, finishedAt = null, counters = {}, timers = {}, busy = false;
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined && text !== null) n.textContent = String(text); return n; }
   function text(v, limit) { return typeof v === "string" ? v.slice(0, limit || 400) : ""; }
@@ -288,6 +396,7 @@ header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     if (/enrich/.test(r)) return "enricher";
     return "agent";
   }
+  function statusOf(squad) { return /^(working|done|blocked|waiting)$/.test(squad.status) ? squad.status : "waiting"; }
   function sprite(kind, status) {
     var svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 16 16"); svg.setAttribute("class", "sprite"); svg.setAttribute("aria-hidden", "true");
@@ -305,7 +414,7 @@ header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
       }
     });
     var glyph = status === "done" ? GLYPH.checker : (GLYPH[kind] || GLYPH.agent);
-    var ink = status === "done" ? "var(--green)" : status === "blocked" ? "var(--amber)" : "var(--purple)";
+    var ink = status === "done" ? "var(--green)" : status === "blocked" ? "var(--amber)" : "var(--purple-2)";
     glyph.forEach(function (row, y) { for (var x = 0; x < 8; x += 1) if (row.charAt(x) === "p") px(x + 4, y + 3, ink, "glyph"); });
     return svg;
   }
@@ -332,66 +441,338 @@ header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
   }
   function lastLine(id) { var items = feeds[id] || []; return items.length ? lineOf(items[items.length - 1]) : ""; }
 
-  function renderAgents() {
-    var box = $("agents"), key = JSON.stringify(squads) + "|" + squads.map(function (s) { return lastLine(s.id); }).join("|") + "|" + lastLine("command") + stopped;
-    if (box.dataset.key === key) return;
-    box.dataset.key = key;
-    var list = squads.filter(function (s) { return s.id !== "command"; });
-    $("agent-count").textContent = list.length + (list.length === 1 ? " agent" : " agents");
-    box.textContent = "";
-    if (!list.length) box.appendChild(el("div", "empty", "Agents appear here as they launch. Click one to read its conversation."));
-    list.slice(0, 40).forEach(function (squad) {
-      var status = /^(working|done|blocked|waiting)$/.test(squad.status) ? squad.status : "waiting";
-      var b = el("button", "agent " + status); b.type = "button"; b.dataset.id = squad.id; b.title = "Read this agent's conversation";
-      b.appendChild(sprite(role(squad), status));
-      b.appendChild(el("strong", "", text(squad.name, 40)));
-      b.appendChild(el("small", "", text(squad.job, 80)));
-      b.appendChild(el("span", "term-line", lastLine(squad.id) || text(squad.note, 80) || status));
-      box.appendChild(b);
-    });
-    var command = squads.filter(function (s) { return s.id === "command"; })[0];
-    var busy = list.some(function (s) { return s.status === "working"; });
-    $("core").className = "core" + (busy && !stopped ? " working" : "");
-    $("core-line").textContent = lastLine("command") || (command && text(command.note, 80)) || (list.length ? "running the swarm" : "waiting for the mission");
-    requestAnimationFrame(drawWires);
+  // ---- The Envoy ring, drawn in characters ----
+  // Two broken rings turn in opposite directions around a beating dot, and a ping rolls out from the middle.
+  // Arcs are in degrees, clockwise from three o'clock, measured from the Envoy mark.
+  var RINGS = [
+    { r: 1, arcs: [[115, 242], [293, 318], [357, 436]], spin: 16 },
+    { r: 0.556, arcs: [[160, 272], [318, 428]], spin: -26 }
+  ];
+  var DENSE = ".:-=+*#%@";
+  function inArc(a, arcs) {
+    for (var k = 0; k < arcs.length; k += 1) {
+      var s = arcs[k][0], e = arcs[k][1];
+      if ((a >= s && a <= e) || (a + 360 >= s && a + 360 <= e)) return true;
+    }
+    return false;
   }
-  function drawWires() {
-    var stage = $("stage"), svg = $("wires"), box = stage.getBoundingClientRect(), core = $("core").getBoundingClientRect();
-    while (svg.firstChild) svg.removeChild(svg.firstChild);
-    Array.prototype.slice.call(stage.querySelectorAll(".packet")).forEach(function (p) { p.remove(); });
-    svg.setAttribute("viewBox", "0 0 " + Math.round(box.width) + " " + Math.round(box.height));
-    var cx = Math.round(core.left - box.left + core.width / 2), cy = Math.round(core.bottom - box.top), trunk = 12, rows = {};
-    function line(d, on) { var path = document.createElementNS(NS, "path"); path.setAttribute("d", d); if (on) path.setAttribute("class", "on"); svg.appendChild(path); }
-    var nodes = Array.prototype.slice.call(stage.querySelectorAll(".agent")).map(function (node) {
-      var r = node.getBoundingClientRect(), a = { node: node, x: Math.round(r.left - box.left + r.width / 2), y: Math.round(r.top - box.top), on: node.classList.contains("working") };
-      (rows[a.y] = rows[a.y] || []).push(a);
-      return a;
-    });
-    var tops = Object.keys(rows).map(Number).sort(function (a, b) { return a - b; });
-    if (!tops.length) return;
-    var first = tops[0] - 12;
-    line("M" + cx + " " + cy + " V" + first, true);
-    tops.forEach(function (top, i) {
-      var bus = top - 12, xs = rows[top].map(function (a) { return a.x; });
-      var from = i === 0 ? Math.min(cx, Math.min.apply(null, xs)) : trunk, to = Math.max(i === 0 ? cx : trunk, Math.max.apply(null, xs));
-      line("M" + from + " " + bus + " H" + to);
-      if (i > 0) line("M" + trunk + " " + first + " V" + bus);
-      rows[top].forEach(function (a) { line("M" + a.x + " " + bus + " V" + a.y, a.on); });
-    });
-    if (tops.length > 1) line("M" + trunk + " " + first + " H" + Math.min(cx, Math.min.apply(null, rows[tops[0]].map(function (a) { return a.x; }))));
-    if (stopped || !(window.CSS && CSS.supports && CSS.supports("offset-path", "path('M0 0 H1')"))) return;
-    nodes.forEach(function (a, i) {
-      if (!a.on) return;
-      var bus = a.y - 12, d = "M" + a.x + " " + a.y + " V" + bus;
-      d += a.y === tops[0] ? " H" + cx + " V" + cy : " H" + trunk + " V" + first + " H" + cx + " V" + cy;
-      var packet = el("i", "packet");
-      packet.style.offsetPath = "path('" + d + "')";
-      packet.style.animationDelay = (i * 0.37 % 1.8) + "s";
-      stage.appendChild(packet);
+  function drawMark(ctx, cx, cy, R, cw, ch, t, alpha) {
+    var reach = R * 1.2, hw = Math.max(cw * 0.9, R * 0.13), dot = R * 0.17 * (1 + 0.12 * Math.sin(t * 4));
+    var ping = (t % 2.4) / 2.4 * reach, fade = 1 - ping / reach;
+    var ci = Math.ceil(reach / cw), cj = Math.ceil(reach / ch);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    for (var j = -cj; j <= cj; j += 1) {
+      for (var i = -ci; i <= ci; i += 1) {
+        var x = i * cw, y = j * ch, r = Math.sqrt(x * x + y * y);
+        if (r > reach) continue;
+        var ang = Math.atan2(y, x) * 180 / Math.PI, glyph = "", v = 0;
+        if (ang < 0) ang += 360;
+        if (r <= dot) { v = 1 - 0.35 * r / dot; glyph = r < dot * 0.5 ? "@" : "%"; }
+        else {
+          for (var k = 0; k < RINGS.length; k += 1) {
+            var ring = RINGS[k], d = Math.abs(r - ring.r * R);
+            if (d > hw) continue;
+            var a = ((ang - ring.spin * t) % 360 + 360) % 360;
+            if (!inArc(a, ring.arcs)) continue;
+            var shine = 0.5 + 0.5 * Math.sin(ang * Math.PI / 60 - t * 3 + k * 2);
+            v = (1 - d / hw) * 0.6 + shine * 0.4;
+            glyph = DENSE.charAt(Math.min(8, 3 + Math.floor(v * 6)));
+            break;
+          }
+          if (!glyph && fade > 0.05 && Math.abs(r - ping) < cw * 0.55) { glyph = "."; v = 0.3 * fade; }
+        }
+        if (!glyph) continue;
+        ctx.fillStyle = (v > 0.86 ? "rgba(214,204,255," : "rgba(154,130,255,") + (alpha * (0.3 + 0.7 * v)).toFixed(3) + ")";
+        ctx.fillText(glyph, cx + x, cy + y);
+      }
+    }
+  }
+  function fitCanvas(c, w, h) {
+    var d = Math.min(2, window.devicePixelRatio || 1);
+    c.width = Math.round(w * d); c.height = Math.round(h * d);
+    c.style.width = w + "px"; c.style.height = h + "px";
+    var ctx = c.getContext("2d"); ctx.setTransform(d, 0, 0, d, 0, 0);
+    return ctx;
+  }
+  var LW = 336, LH = 222, lctx = fitCanvas($("logo"), LW, LH), spin = 0;
+  function paintLogo() {
+    lctx.clearRect(0, 0, LW, LH);
+    lctx.font = "500 11px " + MONO;
+    drawMark(lctx, LW / 2, LH / 2, 94, 7, 11, spin, 1);
+  }
+
+  // ---- The start up wave ----
+  var bootEl = $("boot"), booting = !reduce && !/[?&#]noboot/.test(location.search + location.hash), bootT0 = 0, bctx = null, BW = 0, BH = 0;
+  var BOOT_LINES = ["reading the mission", "linking the orchestrator", "waking the agents", "opening the war room", "wiring the board"];
+  var SHADE = ["█", "▓", "▒", "░", "·"];
+  function startBoot() {
+    if (!booting) { bootEl.hidden = true; document.body.classList.remove("booting"); return; }
+    BW = window.innerWidth; BH = window.innerHeight; bctx = fitCanvas($("boot-canvas"), BW, BH);
+    bootT0 = performance.now();
+  }
+  function endBoot() {
+    if (!booting) return;
+    booting = false;
+    bootEl.classList.add("out");
+    document.body.classList.remove("booting");
+    setTimeout(function () { bootEl.hidden = true; }, 520);
+  }
+  function dots(n) { return new Array(Math.max(2, n) + 1).join("."); }
+  function paintBoot(t) {
+    var ctx = bctx, cw = 10, ch = 18, cols = Math.ceil(BW / cw), rows = Math.ceil(BH / ch);
+    ctx.clearRect(0, 0, BW, BH);
+    var front = t / 1.3 * (cols + 30) - 10, squeeze = t < 1.2 ? 1 : Math.max(0, 1 - (t - 1.2) / 0.6), fade = t < 1.4 ? 1 : Math.max(0, 1 - (t - 1.4) / 0.55);
+    if (fade > 0) {
+      var grid = new Float32Array(cols * rows);
+      for (var i = 0; i < cols && i < front; i += 1) {
+        var glow = 1 - Math.min(1, (front - i) / 70) * 0.5;
+        for (var w = 0; w < 3; w += 1) {
+          var y0 = rows * 0.5 + squeeze * (Math.sin(i * 0.15 - t * 5 + w * 2.1) * rows * (0.16 - w * 0.035) + Math.sin(i * 0.04 + t * 1.7 + w) * rows * 0.07);
+          for (var j = Math.max(0, Math.floor(y0 - 5)); j <= Math.min(rows - 1, Math.ceil(y0 + 5)); j += 1) {
+            var d = Math.abs(j - y0);
+            if (d >= 5) continue;
+            var v = glow * (1 - d / 5.5) * (w ? 0.55 : 1), at = j * cols + i;
+            if (v > grid[at]) grid[at] = v;
+          }
+        }
+      }
+      ctx.font = "500 13px " + MONO; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      for (var c = 0; c < grid.length; c += 1) {
+        var g = grid[c];
+        if (!g) continue;
+        var k = g > 0.86 ? 0 : g > 0.7 ? 1 : g > 0.52 ? 2 : g > 0.32 ? 3 : 4;
+        ctx.fillStyle = "rgba(154,130,255," + (fade * (0.25 + 0.75 * g)).toFixed(3) + ")";
+        ctx.fillText(SHADE[k], (c % cols) * cw + cw / 2, Math.floor(c / cols) * ch + ch / 2);
+      }
+    }
+    if (t > 1.1) {
+      var s = Math.min(1, (t - 1.1) / 0.65), e = 1 - Math.pow(1 - s, 3), R = Math.min(BW, BH) * 0.19, my = BH * 0.45;
+      ctx.font = "500 14px " + MONO;
+      drawMark(ctx, BW / 2, my, R * (0.55 + 0.45 * e), 11, 17, t, e);
+      if (t > 1.6) {
+        var word = "E N V O Y   S W A R M";
+        ctx.font = "500 15px " + MONO; ctx.textAlign = "center"; ctx.fillStyle = "rgba(245,245,247,.95)";
+        ctx.fillText(word.slice(0, Math.floor((t - 1.6) * 45)), BW / 2, my + R + 44);
+      }
+      if (t > 2.05) {
+        ctx.font = "400 12px " + MONO; ctx.fillStyle = "rgba(161,161,166," + Math.min(1, (t - 2.05) * 3).toFixed(2) + ")";
+        ctx.fillText("cold email, run by your own agents", BW / 2, my + R + 70);
+      }
+    }
+    ctx.font = "400 12px " + MONO; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillStyle = "rgba(154,130,255,.95)";
+    ctx.fillText("envoy :: swarm", 28, 32);
+    BOOT_LINES.forEach(function (line, k) {
+      var at = 0.12 + k * 0.26;
+      if (t < at) return;
+      var full = "> " + line + " " + dots(28 - line.length) + " ", shown = full.slice(0, Math.floor((t - at) * 80)), y = 56 + k * 20;
+      ctx.fillStyle = "rgba(161,161,166,.9)";
+      ctx.fillText(shown, 28, y);
+      if (shown.length === full.length && t > at + 0.3) { ctx.fillStyle = "#30d158"; ctx.fillText("ok", 28 + ctx.measureText(full).width, y); }
     });
   }
 
-  function tagEl(cls, label) { return el("span", "tag " + cls, label); }
+  var lastFrame = 0;
+  function frame(now) {
+    if (now - lastFrame >= 40) {
+      var step = Math.min(0.1, (now - lastFrame) / 1000);
+      lastFrame = now;
+      spin += step * (busy && !stopped ? 1 : 0.35);
+      paintLogo();
+      if (booting) { var t = (now - bootT0) / 1000; if (t >= 2.95) endBoot(); else paintBoot(t); }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ---- The board: pan, zoom, and drag any window ----
+  var vp = $("vp"), world = $("world"), view = { x: 0, y: 0, z: 1 }, touched = false, pos = {}, moved = {}, nodes = {}, lift = 10;
+  var WIN = { core: $("core-win"), war: $("war-win"), sim: $("sim-win"), leads: $("leads-win") };
+  var ORDER = ["hunter", "checker", "enricher", "grader", "writer", "editor", "agent", "buyer", "strategist"];
+  var CAPS = [10, 16, 22];
+  function applyView(glide) {
+    world.classList.toggle("glide", !!glide);
+    world.style.transform = "translate(" + view.x.toFixed(1) + "px," + view.y.toFixed(1) + "px) scale(" + view.z.toFixed(3) + ")";
+    var g = 20 * view.z;
+    vp.style.backgroundSize = g.toFixed(2) + "px " + g.toFixed(2) + "px";
+    vp.style.backgroundPosition = view.x.toFixed(1) + "px " + view.y.toFixed(1) + "px";
+    $("zoom").textContent = Math.round(view.z * 100) + "%";
+  }
+  function elOf(key) { return key.charAt(0) === "w" ? WIN[key.slice(2)] : (nodes[key.slice(2)] || {}).el; }
+  function put(key, x, y) {
+    pos[key] = { x: x, y: y };
+    var n = elOf(key);
+    if (n) { n.style.left = Math.round(x) + "px"; n.style.top = Math.round(y) + "px"; }
+  }
+  function ringOf(k) { return { rx: 380 + k * 225, ry: 300 + k * 205 }; }
+  function agentList() { return squads.filter(function (s) { return s.id !== "command"; }).slice(0, 48); }
+  function layout() {
+    var list = agentList().slice().sort(function (a, b) { return ORDER.indexOf(role(a)) - ORDER.indexOf(role(b)); });
+    var n = list.length, R = 1, cap = CAPS[0], per = [], given = 0, idx = 0, k;
+    while (cap < n && R < CAPS.length) { cap += CAPS[R]; R += 1; }
+    for (k = 0; k < R; k += 1) { per[k] = k === R - 1 ? n - given : Math.min(CAPS[k], Math.round(n * CAPS[k] / cap)); given += per[k]; }
+    for (k = 0; k < R; k += 1) {
+      var g = ringOf(k), m = per[k];
+      for (var i = 0; i < m; i += 1, idx += 1) {
+        var s = list[idx], key = "a:" + s.id, node = nodes[s.id];
+        if (!node || moved[key]) continue;
+        var a = (-90 + 360 * (i + (k % 2 ? 0.5 : 0)) / m) * Math.PI / 180;
+        put(key, Math.cos(a) * g.rx - node.el.offsetWidth / 2, Math.sin(a) * g.ry - node.el.offsetHeight / 2);
+      }
+    }
+    var side = ringOf(R - 1).rx + 94 + 56, left = WIN.war.offsetHeight + 28 + WIN.sim.offsetHeight;
+    if (!moved["w:core"]) put("w:core", -WIN.core.offsetWidth / 2, -WIN.core.offsetHeight / 2);
+    if (!moved["w:war"]) put("w:war", -side - WIN.war.offsetWidth, -left / 2);
+    if (!moved["w:sim"]) put("w:sim", -side - WIN.sim.offsetWidth, -left / 2 + WIN.war.offsetHeight + 28);
+    if (!moved["w:leads"]) put("w:leads", side, -WIN.leads.offsetHeight / 2);
+    drawWires(true);
+    if (!touched) fit(true);
+  }
+  function fit(glide) {
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    Object.keys(pos).forEach(function (key) {
+      var n = elOf(key), p = pos[key];
+      if (!n) return;
+      minX = Math.min(minX, p.x); minY = Math.min(minY, p.y);
+      maxX = Math.max(maxX, p.x + n.offsetWidth); maxY = Math.max(maxY, p.y + n.offsetHeight);
+    });
+    if (!isFinite(minX)) return;
+    var W = vp.clientWidth, H = vp.clientHeight, pad = 40;
+    view.z = Math.max(0.3, Math.min(1.1, Math.min((W - pad * 2) / (maxX - minX), (H - pad * 2) / (maxY - minY))));
+    view.x = W / 2 - (minX + maxX) / 2 * view.z;
+    view.y = H / 2 - (minY + maxY) / 2 * view.z;
+    applyView(glide);
+  }
+  function zoomAt(sx, sy, factor) {
+    var r = vp.getBoundingClientRect(), z = Math.max(0.3, Math.min(1.8, view.z * factor));
+    var wx = (sx - r.left - view.x) / view.z, wy = (sy - r.top - view.y) / view.z;
+    view.x = sx - r.left - wx * z; view.y = sy - r.top - wy * z; view.z = z;
+    touched = true;
+    applyView(false);
+  }
+
+  var wireKey = "", wireFrame = 0;
+  function centerOf(key) { var n = elOf(key), p = pos[key]; return n && p ? { x: p.x + n.offsetWidth / 2, y: p.y + n.offsetHeight / 2 } : null; }
+  function drawWires(force, dragging) {
+    var links = [["w:core", "w:war", ""], ["w:core", "w:leads", ""], ["w:war", "w:sim", ""]];
+    Object.keys(nodes).forEach(function (id) { var st = nodes[id].status; links.push(["w:core", "a:" + id, st === "working" ? "on" : st === "done" ? "done" : ""]); });
+    var key = JSON.stringify(links) + JSON.stringify(pos) + stopped + !!dragging;
+    if (!force && key === wireKey) return;
+    wireKey = key;
+    var svg = $("wires"), packets = $("packets"), moving = !dragging && !stopped && !reduce && window.CSS && CSS.supports && CSS.supports("offset-path", "path('M0 0 H1')");
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    packets.textContent = "";
+    links.forEach(function (l, i) {
+      var a = centerOf(l[0]), b = centerOf(l[1]);
+      if (!a || !b) return;
+      var path = document.createElementNS(NS, "path");
+      path.setAttribute("d", "M" + a.x.toFixed(1) + " " + a.y.toFixed(1) + " L" + b.x.toFixed(1) + " " + b.y.toFixed(1));
+      if (l[2]) path.setAttribute("class", l[2]);
+      svg.appendChild(path);
+      if (l[2] !== "on" || !moving) return;
+      var p = el("i", "packet");
+      p.style.offsetPath = "path('M" + b.x.toFixed(1) + " " + b.y.toFixed(1) + " L" + a.x.toFixed(1) + " " + a.y.toFixed(1) + "')";
+      p.style.animationDelay = (i * 0.37 % 1.8) + "s";
+      packets.appendChild(p);
+    });
+  }
+  function wiresSoon() {
+    if (wireFrame) return;
+    wireFrame = requestAnimationFrame(function () { wireFrame = 0; drawWires(true, true); });
+  }
+
+  var drag = null;
+  vp.addEventListener("pointerdown", function (event) {
+    if (event.button !== 0) return;
+    var t = event.target, agent = t.closest(".agent"), core = t.closest(".core-body"), head = t.closest(".win-head"), win = t.closest(".win");
+    var key = null, click = null;
+    if (agent) { key = "a:" + agent.dataset.id; click = function () { openSheet(agent.dataset.id); }; }
+    else if (core) { key = "w:core"; click = function () { openSheet("command"); }; }
+    else if (head && win) key = "w:" + win.dataset.win;
+    else if (win) return;
+    if (key && !pos[key]) return;
+    drag = { id: event.pointerId, key: key, click: click, sx: event.clientX, sy: event.clientY, ox: key ? pos[key].x : view.x, oy: key ? pos[key].y : view.y, moved: false };
+    if (key) { lift += 1; elOf(key).style.zIndex = lift; }
+    vp.setPointerCapture(event.pointerId);
+  });
+  vp.addEventListener("pointermove", function (event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    var dx = event.clientX - drag.sx, dy = event.clientY - drag.sy;
+    if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+    if (!drag.moved) {
+      drag.moved = true; touched = true; world.classList.remove("glide");
+      if (drag.key) elOf(drag.key).classList.add("lift"); else vp.classList.add("panning");
+    }
+    if (drag.key) { put(drag.key, drag.ox + dx / view.z, drag.oy + dy / view.z); moved[drag.key] = true; wiresSoon(); }
+    else { view.x = drag.ox + dx; view.y = drag.oy + dy; applyView(false); }
+  });
+  function endDrag(event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    var d = drag, n = d.key ? elOf(d.key) : null;
+    drag = null;
+    vp.classList.remove("panning");
+    if (n) n.classList.remove("lift");
+    if (d.moved) drawWires(true);
+    else if (d.click && event.type === "pointerup") d.click();
+  }
+  vp.addEventListener("pointerup", endDrag);
+  vp.addEventListener("pointercancel", endDrag);
+  vp.addEventListener("wheel", function (event) {
+    var box = event.target.closest(".scroll, .mail pre");
+    if (!event.ctrlKey && !event.metaKey && box && box.scrollHeight > box.clientHeight + 1) return;
+    event.preventDefault();
+    if (event.ctrlKey || event.metaKey) zoomAt(event.clientX, event.clientY, Math.exp(-event.deltaY * 0.01));
+    else { touched = true; view.x -= event.deltaX; view.y -= event.deltaY; applyView(false); }
+  }, { passive: false });
+
+  // ---- Agents on the board ----
+  function headEl(title, meta) {
+    var h = el("span", "win-head"), t = el("span", "win-title", title);
+    h.appendChild(el("span", "ln")); h.appendChild(t); h.appendChild(el("span", "ln fill"));
+    if (meta) h.appendChild(meta);
+    h.appendChild(el("span", "ln"));
+    return { head: h, title: t };
+  }
+  function makeAgent(id) {
+    var b = el("button", "agent waiting"), st = el("span", "st"), stText = el("span", "", "waiting");
+    b.type = "button"; b.dataset.id = id; b.title = "Read this agent's conversation. Drag to move it.";
+    st.appendChild(el("i")); st.appendChild(stText);
+    var h = headEl(id, st), body = el("span", "win-body"), top = el("span", "agent-top"), art = el("span", "art"), names = el("span", "agent-name");
+    var name = el("strong"), job = el("small"), line = el("span", "term-line");
+    names.appendChild(name); names.appendChild(job); top.appendChild(art); top.appendChild(names);
+    body.appendChild(top); body.appendChild(line);
+    b.appendChild(h.head); b.appendChild(body);
+    return { el: b, title: h.title, st: stText, art: art, name: name, job: job, line: line, look: "", status: "waiting" };
+  }
+  function renderAgents() {
+    var list = agentList(), box = $("agents"), seen = {}, changed = false, working = 0, done = 0;
+    list.forEach(function (squad) {
+      var status = statusOf(squad), kind = role(squad), node = nodes[squad.id];
+      if (!node) { node = makeAgent(squad.id); nodes[squad.id] = node; box.appendChild(node.el); changed = true; }
+      seen[squad.id] = true;
+      if (status === "working") working += 1;
+      if (status === "done") done += 1;
+      node.status = status;
+      if (node.el.className.indexOf("lift") < 0) node.el.className = "agent " + status;
+      if (node.look !== kind + status) { node.look = kind + status; node.art.textContent = ""; node.art.appendChild(sprite(kind, status)); }
+      node.st.textContent = status;
+      node.name.textContent = text(squad.name, 40);
+      node.job.textContent = text(squad.job, 80);
+      node.line.textContent = lastLine(squad.id) || text(squad.note, 80) || status;
+    });
+    Object.keys(nodes).forEach(function (id) {
+      if (seen[id]) return;
+      nodes[id].el.remove(); delete nodes[id]; delete pos["a:" + id]; delete moved["a:" + id]; changed = true;
+    });
+    busy = working > 0;
+    $("c-agents").textContent = list.length; $("c-working").textContent = working; $("c-done").textContent = done;
+    var command = squads.filter(function (s) { return s.id === "command"; })[0];
+    $("core-win").className = "win core-win" + (busy && !stopped ? " working" : "");
+    $("core-line").textContent = lastLine("command") || (command && text(command.note, 80)) || (list.length ? "running the swarm" : "waiting for the mission");
+    if (changed) layout(); else drawWires(false);
+  }
+
+  // ---- Ready leads ----
+  function tagEl(cls, label) { return el("span", "tg " + cls, label); }
   function renderLeads() {
     var box = $("leads");
     Object.keys(feeds).forEach(function (id) {
@@ -401,17 +782,19 @@ header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
         if (shownLead[key]) return;
         shownLead[key] = true;
         var e = box.querySelector(".empty"); if (e) e.remove();
-        var row = el("div", "lead"), top = el("div", "top");
-        top.appendChild(el("strong", "", text(item.company, 80) || "Company"));
-        top.appendChild(el("small", "", [text(item.title, 60), text(item.city, 40)].filter(Boolean).join(" · ")));
+        var row = el("div", "lead"), top = el("div", "lead-top");
+        top.appendChild(el("span", "mark" + (item.verified === false ? " no" : ""), item.verified === false ? "?" : "✓"));
+        top.appendChild(el("b", "", text(item.company, 80) || "Company"));
+        if (/^[AB]$/.test(item.grade)) top.appendChild(el("span", "grade", item.grade + (num(item.score) ? " " + num(item.score) : "")));
         row.appendChild(top);
-        if (text(item.first_line, 300)) row.appendChild(el("p", "", text(item.first_line, 300)));
+        var sub = [text(item.title, 60), text(item.city, 40)].filter(Boolean).join(" · ");
+        if (sub) row.appendChild(el("div", "lead-sub", sub));
+        if (text(item.first_line, 300)) row.appendChild(el("p", "lead-line", text(item.first_line, 300)));
         var tags = el("div", "tags");
-        if (item.verified !== false) tags.appendChild(tagEl("good", "Verified"));
-        if (item.enriched === true) tags.appendChild(tagEl("brand", "Enriched"));
-        if (text(item.first_line, 10)) tags.appendChild(tagEl("", "Personalized"));
-        if (item.edited === true) tags.appendChild(tagEl("", "Proofread"));
-        if (/^[AB]$/.test(item.grade)) tags.appendChild(tagEl("", "Grade " + item.grade + (num(item.score) ? " · " + num(item.score) : "")));
+        tags.appendChild(item.verified === false ? tagEl("warn", "not confirmed") : tagEl("good", "verified"));
+        if (item.enriched === true) tags.appendChild(tagEl("brand", "enriched"));
+        if (text(item.first_line, 10)) tags.appendChild(tagEl("", "personalized"));
+        if (item.edited === true) tags.appendChild(tagEl("", "proofread"));
         row.appendChild(tags);
         box.insertBefore(row, box.firstChild);
         while (box.children.length > 60) box.removeChild(box.lastChild);
@@ -419,6 +802,7 @@ header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     });
   }
 
+  // ---- Email simulator ----
   function collectSim() {
     emails = {}; scores = {}; var verdicts = [];
     Object.keys(feeds).forEach(function (id) {
@@ -434,6 +818,17 @@ header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     });
     return verdicts;
   }
+  function meter(score) {
+    var n = Math.max(0, Math.min(10, Math.round(Number(score) || 0))), m = el("span", "meter", new Array(n + 1).join("█"));
+    m.appendChild(el("span", "", new Array(11 - n).join("░") + " " + n + "/10"));
+    return m;
+  }
+  function verdictTags(item) {
+    var tags = el("div", "tags");
+    if (typeof item.open === "boolean") tags.appendChild(tagEl(item.open ? "good" : "bad", item.open ? "would open" : "would not open"));
+    if (typeof item.reply === "boolean") tags.appendChild(tagEl(item.reply ? "good" : "bad", item.reply ? "would reply" : "would not reply"));
+    return tags;
+  }
   function renderSim() {
     var verdicts = collectSim();
     var names = Object.keys(emails).concat(Object.keys(scores)).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
@@ -446,9 +841,10 @@ header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     if (!selected || names.indexOf(selected) < 0) selected = best || names[0] || null;
     vars.textContent = "";
     names.forEach(function (name) {
-      var s = scores[name], b = el("button", "var" + (name === selected ? " sel" : "") + (win === name ? " win" : "")); b.type = "button"; b.dataset.v = name;
-      b.appendChild(el("b", "", "Email " + name));
-      b.appendChild(el("span", "", s ? (s.sum / s.n).toFixed(1) + "/10 · " + s.replies + " of " + s.n + " reply" : "waiting"));
+      var s = scores[name], b = el("button", "var" + (name === selected ? " sel" : "") + (win === name ? " best" : ""));
+      b.type = "button"; b.dataset.v = name;
+      b.appendChild(el("b", "", "email " + name));
+      b.appendChild(document.createTextNode(s ? "  " + (s.sum / s.n).toFixed(1) + "  " + s.replies + "/" + s.n + " reply" : "  waiting"));
       vars.appendChild(b);
     });
     $("sim-count").textContent = verdicts.length ? verdicts.length + (verdicts.length === 1 ? " verdict" : " verdicts") : "agents playing your buyers";
@@ -467,28 +863,224 @@ header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     mine.slice(-20).reverse().forEach(function (item) {
       var card = el("div", "verdict"), who = el("div", "who");
       who.appendChild(el("b", "", text(item.persona, 90) || "Buyer"));
-      who.appendChild(el("code", "", (Number(item.score) || 0) + "/10"));
+      who.appendChild(meter(item.score));
       card.appendChild(who);
       card.appendChild(el("p", "", text(item.quote, 400)));
-      var tags = el("div", "tags");
-      if (typeof item.open === "boolean") tags.appendChild(tagEl(item.open ? "good" : "bad", item.open ? "Would open" : "Would not open"));
-      if (typeof item.reply === "boolean") tags.appendChild(tagEl(item.reply ? "good" : "bad", item.reply ? "Would reply" : "Would not reply"));
-      card.appendChild(tags); box.appendChild(card);
+      card.appendChild(verdictTags(item));
+      box.appendChild(card);
     });
   }
 
+  // ---- The war room: strategists argue, buyers answer, drafts change ----
+  var warSel = "pitch", warSeen = {}, warKey = "", peekKey = "";
+  function squadOf(id) {
+    var s = squads.filter(function (q) { return q.id === id; })[0];
+    if (s) return s;
+    return { id: id, name: id === "command" ? "Orchestrator" : id, role: "agent", status: id === "command" && !stopped ? "working" : "done" };
+  }
+  function nameOf(id) { return id === "command" ? "Orchestrator" : text(squadOf(id).name, 40) || id; }
+  function feedIds() {
+    return ["command"].concat(squads.map(function (s) { return s.id; })).filter(function (v, i, a) { return a.indexOf(v) === i && feeds[v]; });
+  }
+  // Feeds carry no times, so the war room reads them side by side: each agent's first post, then each one's second.
+  function interleave(ids, keep) {
+    var lists = ids.map(function (id) {
+      var prev = null, said = null, out = [];
+      (feeds[id] || []).forEach(function (item) {
+        if (keep(item)) out.push({ item: item, from: id, prev: item.type === "email" ? prev : null, note: item.type === "email" ? said : null });
+        if (item && item.type === "say") said = item;
+        if (item && item.type === "email") { prev = item; said = null; }
+      });
+      return out;
+    });
+    var out = [], max = 0;
+    lists.forEach(function (l) { max = Math.max(max, l.length); });
+    for (var i = 0; i < max; i += 1) lists.forEach(function (l) { if (l[i]) out.push(l[i]); });
+    return out;
+  }
+  function isType(types) { return function (item) { return item && typeof item === "object" && types.indexOf(item.type) >= 0; }; }
+  function warThreads() {
+    var ids = feedIds();
+    var strat = ids.filter(function (id) { return id !== "command" && role(squadOf(id)) === "strategist"; });
+    var buyers = ids.filter(function (id) { return id !== "command" && role(squadOf(id)) === "buyer"; });
+    var threads = [{ id: "pitch", subject: "How do we sell this offer?", items: interleave(strat, isType(["say", "email", "run"])), people: strat }];
+    var mail = interleave(ids, function (item) { return isType(["email"])(item) && text(item.variant, 8); });
+    var verdicts = interleave(ids, function (item) { return isType(["verdict"])(item) && text(item.variant, 8); });
+    var labels = mail.concat(verdicts).map(function (w) { return text(w.item.variant, 8); }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
+    labels.forEach(function (v) {
+      var ms = mail.filter(function (w) { return text(w.item.variant, 8) === v; }), vs = verdicts.filter(function (w) { return text(w.item.variant, 8) === v; });
+      var angle = ms.length ? text(ms[0].item.angle, 80) : "";
+      var people = ms.concat(vs).map(function (w) { return w.from; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+      var drafts = ms.map(function (w) { return { item: w.item, from: w.from, prev: w.prev, note: w.note, withNote: true }; });
+      threads.push({ id: "v-" + v, variant: v, subject: "Email " + v + (angle ? ": " + angle : ""), items: drafts.concat(vs), people: people });
+    });
+    return { threads: threads, strat: strat, buyers: buyers };
+  }
+  function avatarOf(id) { var s = squadOf(id); return sprite(role(s), statusOf(s) === "done" ? "working" : statusOf(s)); }
+  function diffWords(a, b) {
+    var x = a.split(/(\s+)/), y = b.split(/(\s+)/), n = x.length, m = y.length;
+    if (n * m > 360000) return null;
+    var L = new Uint16Array((n + 1) * (m + 1)), i, j, w = m + 1;
+    for (i = n - 1; i >= 0; i -= 1) for (j = m - 1; j >= 0; j -= 1) L[i * w + j] = x[i] === y[j] ? L[(i + 1) * w + j + 1] + 1 : Math.max(L[(i + 1) * w + j], L[i * w + j + 1]);
+    var ops = []; i = 0; j = 0;
+    while (i < n && j < m) {
+      if (x[i] === y[j]) { ops.push(["=", x[i]]); i += 1; j += 1; }
+      else if (L[(i + 1) * w + j] >= L[i * w + j + 1]) { ops.push(["-", x[i]]); i += 1; }
+      else { ops.push(["+", y[j]]); j += 1; }
+    }
+    while (i < n) { ops.push(["-", x[i]]); i += 1; }
+    while (j < m) { ops.push(["+", y[j]]); j += 1; }
+    // Read a change as a phrase: what was struck out, then what replaced it, not word by word.
+    var runs = [], del = "", ins = "", k;
+    function flush() { if (del) runs.push(["-", del]); if (ins) runs.push(["+", ins]); del = ""; ins = ""; }
+    ops.forEach(function (op, k) {
+      if (op[0] === "-") del += op[1];
+      else if (op[0] === "+") ins += op[1];
+      else if ((del || ins) && !/\S/.test(op[1]) && ops[k + 1] && ops[k + 1][0] !== "=") { if (del) del += op[1]; if (ins) ins += op[1]; }
+      else { flush(); runs.push(op); }
+    });
+    flush();
+    for (k = 0; k < runs.length - 1; k += 1) if (runs[k][0] === "-" && runs[k + 1][0] === "+") runs.splice(k + 1, 0, ["=", " "]);
+    return runs;
+  }
+  function draftEl(w) {
+    var it = w.item, prev = w.prev, box = el("div", "draft"), top = el("div", "draft-top");
+    top.appendChild(tagEl("brand", "email " + text(it.variant, 8)));
+    var sameAs = prev && text(prev.variant, 8) !== text(it.variant, 8) ? "rewrite of email " + text(prev.variant, 8) : prev ? "new version" : "";
+    top.appendChild(el("span", "", sameAs || text(it.angle, 80) || "email 1 of the sequence"));
+    var ops = prev ? diffWords(text(prev.body, 4000), text(it.body, 4000)) : null, changed = 0;
+    if (ops) ops.forEach(function (op) { if (op[0] !== "=") changed += op[1].split(/\s+/).filter(Boolean).length; });
+    if (ops && changed) top.appendChild(el("span", "changed", changed + " words changed"));
+    box.appendChild(top);
+    var subj = el("div", "subj");
+    if (prev && text(prev.subject, 200) !== text(it.subject, 200)) { subj.appendChild(el("span", "del", text(prev.subject, 200))); subj.appendChild(document.createTextNode(" ")); subj.appendChild(el("span", "ins", text(it.subject, 200))); }
+    else subj.textContent = text(it.subject, 200);
+    box.appendChild(subj);
+    var pre = el("pre");
+    if (ops && changed) ops.forEach(function (op) { pre.appendChild(op[0] === "=" ? document.createTextNode(op[1]) : el("span", op[0] === "-" ? "del" : "ins", op[1])); });
+    else pre.textContent = text(it.body, 4000);
+    box.appendChild(pre);
+    return box;
+  }
+  function msgEl(w, n) {
+    var it = w.item, name = nameOf(w.from);
+    if (it.type === "run") return el("div", "sys", name + " " + text(it.text, 200));
+    var m = el("article", "msg " + it.type + (it.type === "verdict" ? " verdict-msg" : "")), head = el("div", "msg-head");
+    head.appendChild(avatarOf(w.from));
+    if (it.type === "verdict") {
+      head.appendChild(el("b", "", text(it.persona, 90) || "Buyer"));
+      head.appendChild(el("span", "to", name + " · read email " + text(it.variant, 8) + " cold"));
+    } else {
+      head.appendChild(el("b", "", name));
+      head.appendChild(el("span", "to", it.type === "email" ? "posted a draft to the war room" : "to the war room"));
+    }
+    head.appendChild(el("span", "n", "#" + n));
+    m.appendChild(head);
+    if (it.type === "email") { if (w.withNote && w.note) m.appendChild(el("div", "msg-body", text(w.note.text, 1200))); m.appendChild(draftEl(w)); }
+    else if (it.type === "verdict") {
+      var body = el("div", "msg-body");
+      body.appendChild(meter(it.score)); body.appendChild(document.createTextNode("\n" + text(it.quote, 400)));
+      m.appendChild(body); m.appendChild(verdictTags(it));
+    } else m.appendChild(el("div", "msg-body", text(it.text, 1200)));
+    return m;
+  }
+  function threadScore(t) {
+    var s = t.variant ? scores[t.variant] : null;
+    return s && s.n ? (s.sum / s.n).toFixed(1) + "/10" : "";
+  }
+  function renderWarPeek(data) {
+    var pitch = data.threads[0], rows = pitch.items.filter(function (w) { return w.item.type !== "run"; }).slice(-3);
+    var lastVerdict = [];
+    data.threads.slice(1).forEach(function (t) { t.items.forEach(function (w) { if (w.item.type === "verdict") lastVerdict = [w]; }); });
+    rows = rows.concat(lastVerdict);
+    var key = JSON.stringify(rows.map(function (w) { return [w.from, lineOf(w.item)]; })) + data.strat.length + data.buyers.length;
+    if (key === peekKey) return;
+    peekKey = key;
+    var meta = [];
+    if (data.strat.length) meta.push(data.strat.length + (data.strat.length === 1 ? " strategist" : " strategists"));
+    if (data.buyers.length) meta.push(data.buyers.length + (data.buyers.length === 1 ? " buyer" : " buyers"));
+    $("war-meta").textContent = meta.join(" · ") || "quiet";
+    var box = $("peek"); box.textContent = "";
+    if (!rows.length) { box.appendChild(el("div", "empty", "Strategists argue the pitch here once the war room opens.")); return; }
+    rows.forEach(function (w) {
+      var b = el("button", "peek-row"), copy = el("span");
+      b.type = "button"; b.dataset.thread = w.item.type === "verdict" ? "v-" + text(w.item.variant, 8) : "pitch";
+      b.appendChild(avatarOf(w.from));
+      copy.appendChild(el("b", "", w.item.type === "verdict" ? text(w.item.persona, 60) || nameOf(w.from) : nameOf(w.from)));
+      copy.appendChild(el("span", "t", w.item.type === "email" ? "posted email " + text(w.item.variant, 8) + ": " + text(w.item.subject, 80) : w.item.type === "verdict" ? (Number(w.item.score) || 0) + "/10 on email " + text(w.item.variant, 8) + ". " + text(w.item.quote, 160) : text(w.item.text, 200)));
+      b.appendChild(copy);
+      box.appendChild(b);
+    });
+  }
+  function renderWar() {
+    var data = warThreads(), threads = data.threads;
+    renderWarPeek(data);
+    if ($("war").hidden) return;
+    if (!threads.some(function (t) { return t.id === warSel; })) warSel = "pitch";
+    var key = JSON.stringify(threads.map(function (t) { return [t.id, t.items.length]; })) + warSel + squads.map(function (s) { return s.id + s.status; }).join() + (winner ? text(winner.label, 8) : "") + JSON.stringify(scores);
+    if (key === warKey) return;
+    warKey = key;
+    var cur = threads.filter(function (t) { return t.id === warSel; })[0];
+    warSeen[cur.id] = cur.items.length;
+    var win = winner ? text(winner.label, 8) : "";
+    $("war-count").textContent = threads.length + (threads.length === 1 ? " thread" : " threads");
+    $("war-sub").textContent = data.strat.length + " strategists · " + data.buyers.length + " buyers";
+    var list = $("threads"); list.textContent = "";
+    threads.forEach(function (t) {
+      var b = el("button", "thread" + (t.id === warSel ? " sel" : "") + (t.items.length > (warSeen[t.id] || 0) ? " unread" : "")), main = el("span"), top = el("span", "t-top");
+      var last = t.items[t.items.length - 1], firstFrom = t.people[0];
+      b.type = "button"; b.dataset.thread = t.id;
+      b.appendChild(firstFrom ? avatarOf(firstFrom) : sprite("strategist", "waiting"));
+      top.appendChild(el("b", "", t.subject)); top.appendChild(el("span", "t-n", t.items.length));
+      main.appendChild(top);
+      main.appendChild(el("span", "t-from", t.people.map(nameOf).slice(0, 3).join(", ") + (t.people.length > 3 ? " +" + (t.people.length - 3) : "") || "no posts yet"));
+      main.appendChild(el("span", "t-snip", last ? (last.item.type === "verdict" ? text(last.item.persona, 60) : nameOf(last.from)) + ": " + lineOf(last.item) : "Nothing posted yet."));
+      var tags = el("span", "t-tags"), sc = threadScore(t);
+      if (sc) tags.appendChild(tagEl("brand", sc));
+      if (t.variant && win === t.variant) tags.appendChild(tagEl("good", "★ winner"));
+      if (t.people.some(function (id) { return statusOf(squadOf(id)) === "working"; })) tags.appendChild(tagEl("", "live"));
+      if (tags.firstChild) main.appendChild(tags);
+      b.appendChild(main);
+      list.appendChild(b);
+    });
+    var head = $("reader-head"); head.textContent = "";
+    head.appendChild(el("h3", "", cur.subject));
+    var people = el("div", "people");
+    cur.people.forEach(function (id) { people.appendChild(tagEl(statusOf(squadOf(id)) === "working" ? "brand" : "", nameOf(id))); });
+    if (threadScore(cur)) people.appendChild(tagEl("brand", "buyers " + threadScore(cur)));
+    if (cur.variant && win === cur.variant) people.appendChild(tagEl("good", "★ winner"));
+    head.appendChild(people);
+    var box = $("msgs"), fresh = box.dataset.thread !== cur.id, stick = !fresh && box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+    box.dataset.thread = cur.id;
+    box.textContent = "";
+    if (!cur.items.length) box.appendChild(el("div", "empty", cur.id === "pitch" ? "The strategists have not posted yet." : "Nothing posted yet."));
+    var count = 0;
+    cur.items.forEach(function (w) { if (w.item.type !== "run") count += 1; box.appendChild(msgEl(w, count)); });
+    if (fresh) box.scrollTop = cur.id === "pitch" ? box.scrollHeight : 0;
+    else if (stick) box.scrollTop = box.scrollHeight;
+    var typing = cur.people.filter(function (id) { return statusOf(squadOf(id)) === "working"; }).map(nameOf);
+    $("typing").textContent = typing.length ? typing.slice(0, 3).join(", ") + (typing.length === 1 ? " is writing" : " are writing") : "";
+  }
+  function openWar(id) {
+    if (id) warSel = id;
+    $("war").hidden = false; warKey = ""; renderWar(); $("war-close").focus();
+  }
+  function closeWar() { $("war").hidden = true; }
+
+  // ---- One agent's conversation ----
   function renderSheet() {
     if (!openId) return;
     var squad = squads.filter(function (s) { return s.id === openId; })[0] || { id: openId, name: openId === "command" ? "Orchestrator" : openId, job: openId === "command" ? "Runs the swarm" : "", status: stopped ? "done" : "working" };
     var items = feeds[openId] || [], log = $("log"), key = openId + ":" + items.length + ":" + squad.status;
     if (log.dataset.key === key) return;
     log.dataset.key = key;
-    var status = /^(working|done|blocked|waiting)$/.test(squad.status) ? squad.status : "waiting";
+    var status = statusOf(squad);
     var holder = $("sheet-sprite"); holder.textContent = "";
-    if (openId !== "command") holder.appendChild(sprite(role(squad), status));
+    holder.appendChild(sprite(openId === "command" ? "agent" : role(squad), status));
+    $("sheet-id").textContent = openId === "command" ? "orchestrator" : openId;
     $("sheet-name").textContent = text(squad.name, 60);
     $("sheet-job").textContent = text(squad.job, 160);
-    $("sheet-status").textContent = status; $("sheet-status").className = "tag" + (status === "done" ? " good" : status === "working" ? " brand" : "");
+    $("sheet-status").textContent = status; $("sheet-status").className = "tg" + (status === "done" ? " good" : status === "working" ? " brand" : status === "blocked" ? " warn" : "");
     log.textContent = "";
     if (!items.length) log.appendChild(el("div", "hash", "nothing posted yet"));
     items.slice(-200).forEach(function (item, i, all) {
@@ -508,10 +1100,11 @@ header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     var c = state.counts && typeof state.counts === "object" ? state.counts : {};
     $("mission").textContent = text(state.mission, 120) || "Waiting for the swarm";
     document.title = (text(state.mission, 80) || "Cold Email Swarm") + " · Envoy";
-    var done = state.done === true;
-    $("phase").textContent = done ? "Done" : (PHASE[text(state.phase, 20)] || "Standing by");
-    $("t-phase").className = "tag " + (done ? "ok" : "live");
-    if (!startedAt && text(state.started, 40)) { var t = Date.parse(state.started); if (isFinite(t)) startedAt = t; }
+    var done = state.done === true, phase = done ? "Done" : (PHASE[text(state.phase, 20)] || "Standing by");
+    $("phase").textContent = phase;
+    $("core-meta").textContent = phase.toLowerCase();
+    $("t-phase").className = done ? "ok" : "live";
+    if (text(state.started, 40)) { var t = Date.parse(state.started); if (isFinite(t)) startedAt = t; }
     if (done && !stopped) { var f = Date.parse(text(state.finished, 40)); finishedAt = isFinite(f) ? f : Date.now(); stopped = true; clock(); }
     else if (!done) { stopped = false; finishedAt = null; }
     countTo("n-found", num(c.found));
@@ -521,10 +1114,11 @@ header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     winner = state.winner && typeof state.winner === "object" ? state.winner : null;
     var next = $("next"); next.textContent = "";
     var waiting = text(state.next, 240).replace(/^Waiting on you:\s*/i, "");
+    next.className = "next" + (waiting ? " wait" : "");
     if (waiting) { next.appendChild(el("b", "", "Waiting on you: ")); next.appendChild(document.createTextNode(waiting)); }
     else next.appendChild(document.createTextNode(done ? "Ready. Go back to your agent to launch." : "Keep this open. The swarm reports here as it works."));
   }
-  function refresh() { renderAgents(); renderLeads(); renderSim(); renderSheet(); }
+  function refresh() { renderAgents(); renderLeads(); renderSim(); renderWar(); renderSheet(); }
 
   function load(name, done) {
     var tag = document.createElement("script");
@@ -552,23 +1146,43 @@ header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
   }
   function clock() {
     var from = startedAt || firstSeen, until = stopped && finishedAt ? finishedAt : Date.now();
-    var s = Math.max(0, Math.floor((until - from) / 1000)), mm = Math.floor(s / 60), ss = s % 60;
-    $("clock").textContent = (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss;
+    var s = Math.max(0, Math.floor((until - from) / 1000)), hh = Math.floor(s / 3600), mm = Math.floor(s / 60) % 60, ss = s % 60;
+    $("clock").textContent = (hh ? hh + ":" : "") + (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss;
   }
+
   document.addEventListener("click", function (event) {
-    var hit = event.target.closest ? event.target.closest(".agent, .core") : null;
-    if (hit) { openSheet(hit.dataset.id); return; }
-    var v = event.target.closest ? event.target.closest(".var") : null;
+    var t = event.target;
+    var hit = t.closest(".agent, .core-body");
+    if (hit) { if (event.detail === 0) openSheet(hit.dataset.id); return; }
+    var v = t.closest(".var");
     if (v) { selected = v.dataset.v; $("vars").dataset.key = ""; renderSim(); return; }
-    if (event.target === $("scrim") || event.target === $("sheet-close")) closeSheet();
+    var th = t.closest(".thread, .peek-row");
+    if (th) { openWar(th.dataset.thread); return; }
+    if (t.closest("#war-open")) { openWar(); return; }
+    var z = t.closest("[data-zoom]");
+    if (z) { var r = vp.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, z.dataset.zoom === "1" ? 1.2 : 1 / 1.2); return; }
+    if (t.closest("#fit")) { touched = false; fit(true); return; }
+    if (t.closest("#reset")) { moved = {}; touched = false; layout(); return; }
+    if (t === $("scrim") || t.closest("#sheet-close")) closeSheet();
+    if (t === $("war") || t.closest("#war-close")) closeWar();
   });
-  document.addEventListener("keydown", function (event) { if (event.key === "Escape") closeSheet(); });
-  window.addEventListener("resize", drawWires);
+  document.addEventListener("keydown", function (event) {
+    if (booting) { endBoot(); return; }
+    if (event.key === "Escape") { if (!$("scrim").hidden) closeSheet(); else closeWar(); }
+  });
+  bootEl.addEventListener("click", endBoot);
+  window.addEventListener("resize", function () { if (!touched) fit(false); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); });
+
   var asked = /[?&#]open=([a-z0-9-]{1,40})/.exec(location.search + location.hash);
+  startBoot();
+  layout();
+  paintLogo();
+  if (!reduce) requestAnimationFrame(frame);
   poll();
   setInterval(poll, 1500);
   setInterval(clock, 1000);
-  if (asked) setTimeout(function () { openSheet(asked[1]); }, 2500);
+  if (asked) setTimeout(function () { if (asked[1] === "war") openWar(); else openSheet(asked[1]); }, booting ? 3200 : 600);
 })();
 </script>
 </body>

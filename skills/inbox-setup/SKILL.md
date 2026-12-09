@@ -44,7 +44,7 @@ Say which way fits what they told you and why, in one line, and let them choose.
 2. Call `get_inbox_connect_guide` for that provider.
 3. Offer the two ways to do it, as one question, and let the user choose:
    - **Walk me through it.** You give the steps and links; the user does them.
-   - **Do it for me.** You do the steps yourself in a browser you control, after their yes. Offer this only if you have a browser or computer control tool.
+   - **Do it for me.** You do the steps yourself in the user's own Chrome, after their yes. Offer this only if you have a browser or computer control tool.
 
 ### Walk me through it
 
@@ -59,9 +59,20 @@ This is the one place where you may use your own browser or computer control wit
 
 **Ask first.** Say exactly this, with the real count and provider, then end your turn:
 
-"I will open your email provider and Envoy in a browser I control. For each of your 12 Google inboxes I will create an app password on Google's page and enter it in Envoy. I will see those app passwords while I move them. You sign in and pass any 2-step check yourself. Shall I go ahead?"
+"I will open your email provider and Envoy in your own Chrome on this computer, where you are signed in. For each of your 12 Google inboxes I will create an app password on Google's page and enter it in Envoy. I will see those app passwords while I move them. You sign in and pass any 2-step check yourself. Shall I go ahead?"
 
 Start only after a clear yes in the user's next message. A yes covers the inboxes and provider you named. More inboxes or another provider is a new question.
+
+**Work in the user's own Chrome.** Google and Microsoft block sign-in in a browser an agent starts for itself, so never sign in to an email provider or a DNS host there. Work in the Chrome the user already uses on this computer, where they are signed in:
+
+1. If you have a tool that controls the user's own Chrome (a Chrome extension connection), use it.
+2. Otherwise open the page in their Chrome with this computer's command, then work in that window with your computer control. Put in only a provider, DNS host or Envoy page the guide or the tool gives:
+   - Mac: `open -na "Google Chrome" --args --new-window "PAGE"`
+   - Windows (PowerShell): `Start-Process chrome -ArgumentList '--new-window','"PAGE"'`
+   - Linux: `google-chrome --new-window "PAGE"`
+3. If Chrome is not installed, the command fails: ask which browser the user signs in with and open the page in that one (Mac: `open -a "BROWSER" "PAGE"`; Windows: `Start-Process "PAGE"` opens their default browser).
+4. Never add any other option to these commands. Never turn on remote control of the user's browser, start it with another profile, or read, copy or move its profile, cookies or saved passwords.
+5. With no Chrome connection and no computer control, open the page with the command so it is ready, and walk the user through the steps there.
 
 **Then do the guide's steps yourself, in order, one inbox at a time:**
 
@@ -74,7 +85,7 @@ Start only after a clear yes in the user's next message. A yes covers the inboxe
 
 **Hand these to the user, every time:**
 
-- **Signing in.** Never type, ask for or guess the user's account password. When a page asks for it, stop and ask the user to sign in in that browser, then go on.
+- **Signing in.** Never type, ask for or guess the user's account password. When a page asks for it, stop and ask the user to sign in in that Chrome window, then go on.
 - **A 2-step check, a "verify it's you" page or a robot check.** Stop and ask the user to pass it. Never try to get around one.
 - **2-Step Verification is off.** Google shows no app password page without it. Stop, tell the user to turn it on, give Google's help link from the guide, and wait.
 - **Paying.** Never open a checkout link or pay.

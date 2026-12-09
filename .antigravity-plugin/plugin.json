@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "prospectflo",
   "displayName": "ProspectFlo Envoy",
-  "version": "0.9.0",
+  "version": "0.9.2",
   "description": "Run your ProspectFlo Envoy cold email account from your agent in plain English: the Cold Email Swarm, guided setup, inbox setup, Scout download and lead lists, campaigns, Pipeline board, Auto-Reply and the Enbox.",
   "author": {
     "name": "ProspectFlo",

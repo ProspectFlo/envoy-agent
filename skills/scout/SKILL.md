@@ -35,7 +35,7 @@ Follow the prospectflo skill. Envoy Scout is the desktop app that finds new lead
    - **Windows (.exe):** `Get-AuthenticodeSignature` on the file must be Valid, signed by PHM Group LLC.
 5. **Open it for the user.** Mac: open the .dmg so the user can drag Envoy Scout into Applications, then open it from Applications. Windows: start the installer. The user finishes the install and accepts the Envoy Scout Fair Use Terms when Scout shows them. If the user says Envoy Scout is already installed, download nothing: ask them to open it and press Connect.
 6. Never run anything else from the download, and never open, inspect or change the app's files after it is installed.
-7. **Connect:** the user connects from Scout's own screen: Connect to Envoy in the Scout app, then Connect when Envoy asks "Connect this computer?". Or Connect Scout in the Envoy Scout window of the web app. There is no code to type. Wait up to a minute until Scout shows Ready.
+7. **Connect:** tell the user exactly this: "In Envoy, open Settings, then Envoy Scout. On the This computer row, click the three dots, then click Connect. Scout shows your Envoy email; check it is yours, then press Connect in Scout." Or they press Connect to Envoy in the Scout app, then Connect when Envoy asks "Connect this computer?". There is no code to type. Wait up to a minute until Scout shows Ready.
 8. Check again with `get_scout_status` when the user says it is done.
 
 ### Do it for me
@@ -53,12 +53,12 @@ Start only after the user's own yes. Then:
 1. Download it and check it, as steps 3 and 4 say. Never skip a check.
 2. **Install it.** Mac: with the .dmg attached read-only, copy Envoy Scout into Applications, detach the .dmg, and open Envoy Scout from Applications. If an Envoy Scout is already in Applications, never replace it: stop and ask the user to open the one they have. Windows: start the installer and press through its own screens.
 3. **Terms.** When Scout shows the Envoy Scout Fair Use Terms, check that the version on screen is the one you sent, then press Accept and continue. If the version is another one, stop and ask the user to read and accept them in Scout. Never press Accept before the user agreed to the terms in chat.
-4. **Connect.** Press Connect to Envoy in Scout. When Envoy asks "Connect this computer?" in the browser, check that it names the user's own Envoy email, then press Connect. Press nothing else in Scout or in Envoy.
+4. **Connect.** In Envoy, open Settings, then Envoy Scout. On the This computer row, click the three dots, then click Connect. Scout shows the Envoy email it will find leads for: check it is the user's own, then press Connect in Scout. Or press Connect to Envoy in Scout and, when Envoy asks "Connect this computer?", check the email and press Connect. Press nothing else in Scout or in Envoy.
 5. `get_scout_status` no more than once every 20 seconds, six times at most, until it says connected. Then say one line: "Scout is connected on this computer."
 
 **Hand these to the user, every time:** signing in to Envoy when the browser asks, and any password or permission request the computer itself shows.
 
-**With no computer control,** do steps 1 and 2, then tell the user the three buttons to press: Accept and continue, Connect to Envoy, Connect. If your own rules stop a step, say so in one line and give the user that step.
+**With no computer control,** do steps 1 and 2, then tell the user what to press: Accept and continue in Scout; then in Envoy, Settings, Envoy Scout, the three dots on the This computer row, Connect; then Connect in Scout. If your own rules stop a step, say so in one line and give the user that step.
 
 ## Update
 
